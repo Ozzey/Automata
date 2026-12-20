@@ -151,7 +151,7 @@ python scripts/10_build_automata.py --dataset <this folder> --platform unity --o
 python scripts/11_score_executions.py --dataset <this folder> --platform unity --automata out/automata --out out/unity/scores.csv
 ```
 
-`automata_metrics/README.md` describes the full pipeline.
+[`docs/USAGE.md`](../docs/USAGE.md) describes the full pipeline.
 
 ## 5. License
 
