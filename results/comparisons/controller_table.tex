@@ -1,0 +1,12 @@
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Similarity of the references}} & \multicolumn{3}{c}{\textbf{Verification accuracy, executions of B}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-8}
+\textbf{Controllers A vs B} & $M_6$ & $M_3$ & $M_4$ & $M_7$ & $M_6$, ref.\ A & $M_7$, ref.\ A & $M_7$, ref.\ B \\
+\midrule
+landing: PPO vs TD3 (Gym-PyBullet-Drones) & 1.00 & 0.92 & 0.97 & 0.98 & 1.00 & 1.00 & 1.00 \\
+landing: PPO vs TD3 (Isaac Lab) & 1.00 & 0.43 & 0.61 & 0.76 & 1.00 & 0.50 & 1.00 \\
+reaching: PID vs PPO (Gym-PyBullet-Drones) & 1.00 & 0.78 & 0.94 & 0.95 & 1.00 & 1.00 & 1.00 \\
+ROV: PID (Isaac Sim) vs TD3 (Isaac Lab) & 1.00 & 0.51 & 0.66 & 0.78 & 0.98 & 0.67 & 1.00 \\
+\bottomrule
+\end{tabular}

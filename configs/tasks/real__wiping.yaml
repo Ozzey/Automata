@@ -1,0 +1,66 @@
+# Real Franka surface wiping (FCI, 1 kHz, EE pose in the base frame):
+#   idle -> descend -> wipe -> retract -> done
+# The tool is lowered onto the table (descend), slid along it (wipe: the EE is
+# at the table surface), lifted off (retract) and parked at the end pose
+# (done: at rest after the retract). Phases are kinematic.
+#
+# Table height: in all references the wiping strokes run at EE z = 0.022-0.040 m
+# in the base frame, i.e. the table top is at EE z ~0.025 m when the tool
+# touches it. "At the surface" is z <= 0.05 m: the surface height plus 2.5 cm
+# for tool compliance and table unevenness, and below every free-motion height
+# of the references.
+# Force: the FCI estimate O_F_ext_hat_K drifts by 5-9 N after the tare during
+# free motion (pose-dependent bias), more than the wiping contact itself (the
+# tared |F| is lower during the reference stroke than during the descent), so
+# the wrench cannot mark contact and is kept out of Phi (weight 0).
+# The goal p_g is the reference's final EE position (goal.source
+# reference_final), the parking pose after the wipe.
+initial_label: idle
+goal: {source: reference_final}
+signals:
+  contact: force
+  tare_until_motion: true
+template: [motion_start, on_surface, off_surface, at_end_pose]
+phase_events:
+  motion_start: descend
+  on_surface: wipe
+  off_surface: retract
+  at_end_pose: done
+events:
+  # 1 cm/s held for 0.1 s: ~10x the pose speed noise at rest, below the
+  # 0.1-0.2 m/s descent speeds of the references.
+  motion: {speed_on: 0.01, min_duration: 0.1}
+  predicates:
+    # Tool at the table surface (see header) for at least 0.3 s, so a brief
+    # dip is not a wipe.
+    on_surface:  {signal: z, op: '<=', value: 0.05, min_duration: 0.3, mode: every}
+    # Tool lifted above the surface band for at least 0.3 s.
+    off_surface: {signal: z, op: '>=', value: 0.05, min_duration: 0.3, mode: every}
+    # Parked: the arm comes to rest after the retract (EE speed <= 5 mm/s, ~5x
+    # the pose noise at rest, for 1 s). Rest is used rather than distance to
+    # the end pose because one reference parks only 3.4 cm above the surface,
+    # so its end-pose region begins before the tool clears the surface band;
+    # where it parks is captured by the exit pose in Phi.
+    at_end_pose: {signal: ee_speed, op: '<=', value: 0.005, min_duration: 1.0, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}  # s; 100 samples at 1 kHz, the detector hold time
+  # Idle depends on when the program starts and done on when logging stops.
+  # Descent and retract are free-space moves whose pace does not change the
+  # result; the wipe (dwell of the tool on the surface) is timed.
+  relevance: {default: 1.0, idle: 0.0, descend: 0.0, retract: 0.0, done: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s, a quarter of the 0.2 m/s programmed speed
+  ee_displacement: 0.05       # m, wiped-area tolerance: a stroke 5 cm short or long misses part of the area
+  exit_x: 0.05                # m, same tolerance on where each phase ends
+  exit_y: 0.05
+  exit_z: 0.025               # m, the surface band (see header)
+  max_tilt: 0.1745            # rad (10 deg), tool must stay normal to the surface
+feature_weights:
+  mean_force: 0.0             # estimated-wrench bias, not contact (see header)
+  max_force: 0.0
+  mean_torque: 0.0
+  torque_energy: 0.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.025, goal_distance: 0.05}

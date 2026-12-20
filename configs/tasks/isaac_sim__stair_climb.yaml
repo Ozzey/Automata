@@ -1,0 +1,71 @@
+# Isaac Sim Unitree G1 stair climb (analytic leg IK + joint PD, 120 Hz).
+# Tracked frame = pelvis (base) in the world frame, with tilt; no contact
+# wrench, torque or object signal is recorded (masked). The pelvis dips up to 0.10 m within every step (height not monotone between
+# stairs), so progress is measured along the way to the top landing:
+# goal_progress = 1 - |p - p_top| / |p_0 - p_top|, p_top = the scenario
+# reference's final pelvis position. In the references goal_progress advances in
+# five large forward transitions (+0.09 to +0.18 each, 1.1-4.1 s) separated by
+# stances of 2-15 s, with backward weight-shift dips of 0.5-1.0 s (-0.01 to -0.05).
+# Phases (time order, no template): lower_third -> middle_third -> upper_third
+# -> top, plus fall whenever the torso tips over; each spans the same transitions in every reference.
+initial_label: lower_third    # start up to the 1st large transition
+goal:
+  source: reference_final     # top landing = the reference's final pelvis position
+phase_events:
+  middle_third: middle_third  # 1st transition through the 2nd and 3rd
+  upper_third: upper_third    # 4th transition up to the 5th, onto the landing
+  top: top
+  fall: fall
+template: []
+events:
+  predicates:
+    middle_third:             # 0.30 lies inside the 1st large forward transition of every reference: the stance
+      signal: goal_progress   # before it holds 0.23-0.25 (at most 0.27 transiently), the level after it is 0.38
+      op: '>='
+      value: 0.30
+      min_duration: 1.0       # s, longer than the references' backward weight-shift dips (0.5-1.0 s),
+      mode: first             # so a rock across the threshold is not a crossing; shorter than a stance (>= 2 s)
+    upper_third:              # 0.70 lies inside the 4th large forward transition of every reference: the stance
+      signal: goal_progress   # before it holds 0.62-0.65 (at most 0.67-0.69 transiently), the level after it 0.73-0.745
+      op: '>='
+      value: 0.70
+      min_duration: 1.0       # s, as above
+      mode: first
+    top:                      # pelvis within 0.10 m of the reference's final pose (top landing);
+      signal: goal_distance   # 0.10 m is the pelvis dip of one step, and under a tread
+      op: '<='
+      value: 0.10
+      min_duration: 1.0       # s, as above
+      mode: first
+    fall:                     # torso tipped > 0.35 rad (20 deg), ~4x the reference's peak gait tilt
+      signal: tilt
+      op: '>='
+      value: 0.35
+      min_duration: 0.05
+      mode: first
+timing:
+  rho: {default: 0.20}
+  # s: a phase boundary is only located to within one pelvis transition; the
+  # boundary transitions of the references last 1.1-1.8 s, and the weight-shift
+  # dips 0.5-1.0 s.
+  delta_min: {default: 1.0}
+  # Each part of the flight is a timed task phase; the time spent standing on
+  # top only depends on when the log stops.
+  relevance: {default: 1.0, top: 0.0, fall: 0.0}
+feature_scales:
+  mean_ee_speed: 0.04         # m/s, the reference's mean pelvis speed (0.035-0.045 m/s)
+  ee_displacement: 0.15       # m, about half a tread
+  exit_x: 0.15                # m
+  exit_y: 0.15                # m
+  exit_z: 0.10                # m, the pelvis dip within one step of this controller
+  max_tilt: 0.35              # rad, the fall threshold
+feature_weights:
+  mean_ee_speed: 1.0
+  ee_displacement: 1.0
+  exit_x: 1.0
+  exit_y: 1.0
+  exit_z: 1.0
+  max_tilt: 1.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.04, z_displacement: 0.10, goal_distance: 0.15}   # mean speed, pelvis dip, exit tolerance

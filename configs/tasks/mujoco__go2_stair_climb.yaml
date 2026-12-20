@@ -1,0 +1,79 @@
+# MuJoCo Unitree Go2 stair climb (quadruped impedance controller, 500 Hz).
+# Tracked frame = trunk (base) in the world frame, with orientation (tilt).
+# No contact wrench, torque or object signal is recorded (masked).
+#
+# Phases: walk (to the first stair) -> stair_1 -> stair_2 -> stair_3 -> top
+# (stair_3 = on the last stair, top = arrived on the top landing), and a fall
+# phase whenever the trunk tips over. No template: phases follow the observed
+# events in time order, and a stair that is never reached is missing.
+#
+# Geometry from the three scenario references: three stairs; the trunk ends
+# 0.155-0.186 m above its start, i.e. a step height h of 0.052-0.062 m
+# (h = 0.05 m used below, rounded down). The trunk holds each stair level for
+# several seconds (quasi-static gait). The reference trunk tilt never exceeds
+# 0.045 rad.
+initial_label: walk
+goal:
+  source: reference_final     # top landing = the reference's final trunk position
+phase_events:
+  stair_1: stair_1
+  stair_2: stair_2
+  stair_3: stair_3
+  top: top
+  fall: fall
+template: []
+events:
+  predicates:
+    stair_1:                  # trunk half a step (h/2 = 0.025 m) above its start height
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.025
+      min_duration: 0.5       # s, the trunk holds the step (a stance, not a bounce)
+      mode: first
+    stair_2:                  # 1.5 h = 0.075 m: on the second stair
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.075
+      min_duration: 0.5
+      mode: first
+    stair_3:                  # 2.5 h = 0.125 m: on the third stair
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.125
+      min_duration: 0.5
+      mode: first
+    top:                      # trunk within 0.10 m of the reference's final pose (top landing);
+      signal: goal_distance   # 0.10 m < a tread (~0.4 m); a trunk one stair lower is >= h lower
+      op: '<='                # and a tread behind
+      value: 0.10
+      min_duration: 0.5
+      mode: first
+    fall:                     # trunk tipped > 0.35 rad (20 deg), ~8x the reference's peak tilt
+      signal: tilt
+      op: '>='
+      value: 0.35
+      min_duration: 0.05
+      mode: first
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.5}   # s, about one quasi-static Go2 leg swing in the reference
+  # Walking to the stairs and each stair are timed task phases; the time spent
+  # standing on top only depends on when the log stops.
+  relevance: {default: 1.0, top: 0.0, fall: 0.0}
+feature_scales:
+  mean_ee_speed: 0.065        # m/s, the reference's mean trunk speed (0.064-0.067 m/s)
+  ee_displacement: 0.15       # m, about a third of a tread
+  exit_x: 0.15                # m
+  exit_y: 0.15                # m
+  exit_z: 0.05                # m, one step height h
+  max_tilt: 0.35              # rad, the fall threshold
+feature_weights:
+  mean_ee_speed: 1.0
+  ee_displacement: 1.0
+  exit_x: 1.0
+  exit_y: 1.0
+  exit_z: 1.0
+  max_tilt: 1.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.065, z_displacement: 0.05, goal_distance: 0.15}   # mean speed, h, exit tolerance

@@ -1,0 +1,21 @@
+task,platform_a,platform_b,reference_a,reference_b,S_M1,S_M2,S_M3,S_M4,S_M5,S_M6,S_M7,pair
+insertion,isaac_sim,real,isaac_sim/insertion,real/insertion,0.747666,0.717296,0.367879,0.394186,0.482649,0.747666,0.578687,Isaac Sim vs Real
+drawer opening,isaac_sim,isaac_lab,isaac_sim/open_drawer,isaac_lab/open_drawer,1.000000,0.720589,0.367879,0.535416,0.641375,1.000000,0.705250,Isaac Sim vs Isaac Lab
+drawer opening,isaac_sim,real,isaac_sim/open_drawer,real/open_drawer,0.724664,0.462474,0.367879,0.421056,0.451129,0.724664,0.525883,Isaac Sim vs Real
+drawer opening,isaac_lab,real,isaac_lab/open_drawer,real/open_drawer,0.724664,0.458829,0.458222,0.428454,0.451128,0.724664,0.543538,Isaac Lab vs Real
+reaching,isaac_sim,isaac_lab,isaac_sim/reaching,isaac_lab/reaching,1.000000,0.790615,0.367879,0.625764,0.597001,1.000000,0.718686,Isaac Sim vs Isaac Lab
+reaching,isaac_sim,real,isaac_sim/reaching,real/reaching,0.747666,0.535308,0.367879,0.398086,0.488439,0.747666,0.559184,Isaac Sim vs Real
+reaching,isaac_lab,real,isaac_lab/reaching,real/reaching,0.889400,0.779015,0.381038,0.403307,0.557148,0.889400,0.642540,Isaac Lab vs Real
+stacking,isaac_sim,real,isaac_sim/stacking,real/stacking,0.606699,0.492209,0.367879,0.404741,0.440178,0.606699,0.495050,Isaac Sim vs Real
+G1 stairs,isaac_sim,isaac_lab,isaac_sim/stair_climb,isaac_lab/stair_climb,1.000000,0.449078,0.367879,0.574015,0.694421,1.000000,0.679044,Isaac Sim vs Isaac Lab
+G1 stairs,isaac_sim,mujoco,isaac_sim/stair_climb,mujoco/stair_climb,1.000000,0.926339,0.367879,0.587130,0.637677,1.000000,0.737385,Isaac Sim vs MuJoCo
+G1 stairs,isaac_lab,mujoco,isaac_lab/stair_climb,mujoco/stair_climb,1.000000,0.460493,0.367879,0.631364,0.749794,1.000000,0.700727,Isaac Lab vs MuJoCo
+Go2 stairs,isaac_sim,isaac_lab,isaac_sim/go2_stair_climb,isaac_lab/go2_stiar_climbing,0.803265,0.650650,0.367879,0.534677,0.504222,0.803265,0.613655,Isaac Sim vs Isaac Lab
+Go2 stairs,isaac_sim,mujoco,isaac_sim/go2_stair_climb,mujoco/go2_stair_climb,1.000000,0.572484,0.370057,0.528889,0.677150,1.000000,0.690330,Isaac Sim vs MuJoCo
+Go2 stairs,isaac_lab,mujoco,isaac_lab/go2_stiar_climbing,mujoco/go2_stair_climb,0.835160,0.476684,0.367879,0.543481,0.492232,0.835160,0.595995,Isaac Lab vs MuJoCo
+box transfer,isaac_sim,mujoco,isaac_sim/box_transfer,mujoco/box_transfer,1.000000,0.719644,0.425596,0.576279,0.700803,1.000000,0.738270,Isaac Sim vs MuJoCo
+pick and place,isaac_sim,isaac_lab,isaac_sim/husky_pick_place,isaac_lab/husky_pick_place,0.835160,0.748365,0.466804,0.579293,0.666170,0.835160,0.699086,Isaac Sim vs Isaac Lab
+drone reaching,isaac_sim,isaac_lab,isaac_sim/drone_reaching,isaac_lab/drone_reaching,1.000000,0.908207,0.513095,0.833719,0.872717,1.000000,0.857530,Isaac Sim vs Isaac Lab
+ROV navigation,isaac_sim,isaac_lab,isaac_sim/rov_navigation,isaac_lab/rov_navigation_td3,1.000000,0.719417,0.420086,0.515715,0.682822,1.000000,0.723133,Isaac Sim vs Isaac Lab
+drone landing (PPO),isaac_lab,gym_pybullet_drones,isaac_lab/drone_landing_ppo,gym_pybullet_drones/drone_landing_ppo,0.724664,0.470605,0.391674,0.502516,0.557199,0.724664,0.577113,Isaac Lab vs Gym-PyBullet-Drones
+drone landing (TD3),isaac_lab,gym_pybullet_drones,isaac_lab/drone_landing_td3,gym_pybullet_drones/drone_landing_td3,0.724664,0.492223,0.367879,0.549120,0.603198,0.724664,0.590545,Isaac Lab vs Gym-PyBullet-Drones

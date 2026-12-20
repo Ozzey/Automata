@@ -1,0 +1,20 @@
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{AUROC (mean)}} & \multicolumn{3}{c}{\textbf{Accuracy, real robot}} & \multicolumn{3}{c}{\textbf{Accuracy, simulation}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-6} \cmidrule(lr){7-9}
+\textbf{Method} & real & sim & mean & worst & best & mean & worst & best \\
+\midrule
+\multicolumn{9}{l}{\emph{Baselines using the single reference (as the proposed metrics)}} \\
+\quad Duration ratio & 0.99 & 0.95 & 0.97 & 0.87 & \textbf{1.00} & 0.89 & 0.55 & \textbf{1.00} \\
+\quad DTW (all signals) & 0.97 & 0.98 & 0.88 & 0.65 & \textbf{1.00} & 0.79 & 0.50 & \textbf{1.00} \\
+\quad Euclidean (all signals) & 0.97 & 0.98 & 0.92 & 0.73 & \textbf{1.00} & 0.81 & 0.50 & \textbf{1.00} \\
+\quad HMM distance (Azzalini et al.)~\cite{Azzalini2020HMM} & 0.94 & 0.90 & 0.87 & 0.58 & \textbf{1.00} & 0.87 & 0.41 & \textbf{1.00} \\
+\quad Timed-automaton conformance (ANODA)~\cite{Maier2015Thesis} & 0.93 & 0.85 & 0.80 & 0.65 & 0.95 & 0.74 & 0.48 & 0.98 \\
+\midrule
+\multicolumn{9}{l}{\emph{Supervised baseline using the labelled executions of scenario~1}} \\
+\quad PCA + SVM (Rodriguez et al.)~\cite{Rodriguez2010Force} & 0.50 & 0.80 & 0.63 & 0.53 & 0.82 & 0.71 & 0.48 & \textbf{1.00} \\
+\midrule
+\multicolumn{9}{l}{\textbf{Proposed composite similarity (ours), single reference}} \\
+\quad $M_7$ composite (ours) & \textbf{1.00} & \textbf{1.00} & \textbf{0.98} & \textbf{0.93} & \textbf{1.00} & \textbf{0.99} & \textbf{0.90} & \textbf{1.00} \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,12 @@
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Method} & \textbf{Bal. acc.} & \textbf{TPR} & \textbf{TNR} & \textbf{Insertion} \\
+\midrule
+\multicolumn{5}{l}{\emph{Video judge: Claude Opus 5.5, 16 frames per execution}} \\
+\quad zero-shot & 0.86 & 0.96 & 0.77 & 0.68 \\
+\quad with the reference video & 0.92 & \textbf{0.98} & 0.86 & 0.70 \\
+\midrule
+\multicolumn{5}{l}{\textbf{Proposed composite similarity (ours), logged signals}} \\
+\quad $M_7$ composite (ours) & \textbf{0.99} & \textbf{0.98} & \textbf{1.00} & \textbf{1.00} \\
+\bottomrule
+\end{tabular}

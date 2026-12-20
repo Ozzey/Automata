@@ -1,0 +1,51 @@
+# Isaac Lab Franka Panda drawer opening (RL policy + Lula IK, 120 Hz, EE frame,
+# world coords, external EE wrench): approach -> grasp -> pull -> opened
+# (ordered template).
+# The references move to the handle, close the gripper on it (the external
+# force leaves exactly 0 N, the free-motion reading in simulation, and reaches
+# a few N), pull it 16-17.5 cm out at up to ~0.17 m/s (force ~0.5-10 N) and
+# hold it at the open position until the episode ends.
+# The open handle position is the scenario reference's final EE position
+# (goal.source: reference_final). 'grasp' starts at contact with the handle,
+# 'pull' when the EE has moved 2 cm while holding it, 'opened' when the handle
+# is within 2 cm of the open position.
+initial_label: approach
+goal: {source: reference_final}
+template: [contact_onset, manipulation_onset, drawer_open]
+phase_events:
+  contact_onset: grasp
+  manipulation_onset: pull
+  drawer_open: opened
+events:
+  motion: {speed_on: 0.01, min_duration: 0.1}   # m/s, s (package default); the tare window ends at the first motion
+  contact:
+    force_on: 1.0           # N; free motion reads exactly 0 N in simulation, the closed grip on the handle a few N
+    hysteresis_ratio: 0.3   # off below 0.3 N: the pull force of the references dips to ~0.5 N during the stroke
+    min_duration: 0.1       # s, 12 samples at 120 Hz
+    fill_gap_duration: 0.1  # s
+    max_height: null
+  # Pulling: the EE (and the handle it holds) displaced 2 cm since contact,
+  # ~12% of the 16-17.5 cm opening stroke of the references.
+  manipulation: {min_displacement: 0.02}
+  predicates:
+    # Opened: handle within 2 cm (~12% of the stroke) of the open position.
+    drawer_open: {signal: goal_distance, op: '<=', value: 0.02, min_duration: 0.1, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}   # s, 12 samples at 120 Hz
+  # Grasp closure and the pull are parts of the task; the free-space approach
+  # and the hold at the open position (until the episode ends) are not.
+  relevance: {default: 1.0, approach: 0.0, opened: 0.0}
+feature_scales:
+  mean_ee_speed: 0.03     # m/s, ~20% of the ~0.15 m/s pull speed
+  ee_displacement: 0.02   # m, ~12% of the opening stroke
+  exit_x: 0.02            # m, ~12% of the opening stroke
+  exit_y: 0.02
+  exit_z: 0.02
+  mean_force: 2.0         # N, the order of the grip force on the handle
+  max_force: 5.0          # N, half of the ~10 N peak pull force
+  mean_torque: 0.5        # N m, ~half of the ~0.5-1.1 N m pull moment
+  max_tilt: 0.1745        # rad, 10 deg of gripper tilt
+guard_signature:
+  relevant: [force_norm, moment_norm, xy_speed, z_displacement, goal_distance]
+  scales: {force_norm: 2.0, moment_norm: 0.5, xy_speed: 0.03, z_displacement: 0.02, goal_distance: 0.02}

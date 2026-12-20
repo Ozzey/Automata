@@ -1,0 +1,5 @@
+# Peg insertion: approach -> contact -> alignment -> insertion -> release.
+# Tolerances use the package defaults (tasks.default in configs/default.yaml).
+phase_events:
+  alignment_onset: alignment
+  insertion_onset: insertion

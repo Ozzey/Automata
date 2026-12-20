@@ -1,0 +1,59 @@
+# Real Franka peg insertion (FCI, 1 kHz, EE pose in the base frame):
+#   idle -> transfer -> insert -> seated
+# The peg is carried to the hole (transfer), enters it (insert: the last 5 cm
+# of the motion into the seated pose) and stays seated. Phases are kinematic.
+# The goal p_g is the reference's final EE position (goal.source
+# reference_final) = the seated peg pose of that scenario.
+#
+# Force: the logged wrench is the FCI estimate O_F_ext_hat_K. After the tare
+# at rest it still drifts by 6-10 N during free transfer (pose-dependent bias),
+# and the references show no force step at the insertion that rises above
+# that drift (at most ~18 N in the slowest insertion). Contact is therefore
+# not used to segment, and force/torque are kept out of Phi (weight 0):
+# differences there would measure arm pose, not contact.
+initial_label: idle
+goal: {source: reference_final}
+signals:
+  contact: force
+  tare_until_motion: true
+template: [motion_start, insert_onset, seated]
+phase_events:
+  motion_start: transfer
+  insert_onset: insert
+  seated: seated
+events:
+  # 1 cm/s held for 0.1 s: ~10x the speed noise of the 1 kHz FCI pose at rest
+  # (< 1 mm/s), below the fast (0.1 m/s) and slow (0.03 m/s)
+  # transfer speeds of the references.
+  motion: {speed_on: 0.01, min_duration: 0.1}
+  predicates:
+    # Peg at the hole: within 5 cm of the seated pose. The references insert
+    # 4.6-6.4 cm deep, so 5 cm lies inside the insertion stroke: the EE is
+    # over the hole and moving into it.
+    insert_onset: {signal: goal_distance, op: '<=', value: 0.05, min_duration: 0.1, mode: every}
+    # Seated: within 1 cm of the seated pose (much less than the insertion
+    # depth, so the peg is inside the hole) for at least 1 s.
+    seated:       {signal: goal_distance, op: '<=', value: 0.01, min_duration: 1.0, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}  # s; 100 samples at 1 kHz, the detector hold time
+  # Idle time depends on when the program is started and the seated time on
+  # when logging stops: not requirements. The transfer through free space can
+  # run at any speed; the insertion stroke (which jams if driven too fast) is
+  # timed.
+  relevance: {default: 1.0, idle: 0.0, transfer: 0.0, seated: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s, half the 0.1 m/s programmed transfer speed
+  ee_displacement: 0.02       # m, peg/hole position tolerance: a 2 cm offset misses the hole
+  exit_x: 0.02                # m, same tolerance on the phase end pose
+  exit_y: 0.02
+  exit_z: 0.02
+  max_tilt: 0.1745            # rad (10 deg), peg axis alignment tolerance
+feature_weights:
+  mean_force: 0.0             # estimated-wrench bias, not contact (see header)
+  max_force: 0.0
+  mean_torque: 0.0
+  torque_energy: 0.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.02, goal_distance: 0.02}

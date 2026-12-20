@@ -1,0 +1,398 @@
+[
+  {
+    "platform": "isaac_sim",
+    "held_out": "amr_navigation/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9780939067812161,
+      "transition": 0.021906093218785318,
+      "structure": 6.075615785107415e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.620282867557544
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "amr_navigation/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9732850774613129,
+      "transition": 0.026714922538689012,
+      "structure": 0.0,
+      "unmatched": 5.427205059258272e-15
+    },
+    "loss": 7.800428030765795
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "amr_navigation/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9726761079150037,
+      "transition": 0.02732389208500278,
+      "structure": 0.0,
+      "unmatched": 8.233104317727061e-15
+    },
+    "loss": 7.757706849172395
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "box_transfer/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9737314774243101,
+      "transition": 0.026268522575693638,
+      "structure": 0.0,
+      "unmatched": 1.0962889938296444e-14
+    },
+    "loss": 7.705737289326496
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "box_transfer/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9696193532825785,
+      "transition": 0.030380646717419076,
+      "structure": 4.799871707553949e-16,
+      "unmatched": 1.948608619884784e-15
+    },
+    "loss": 7.736425264102923
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "box_transfer/s03",
+    "n_train": 640,
+    "weights": {
+      "state": 0.970246498276139,
+      "transition": 0.02975350172386349,
+      "structure": 0.0,
+      "unmatched": 2.0923306219122056e-15
+    },
+    "loss": 7.764710989202416
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "drone_reaching/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9841608118753705,
+      "transition": 0.01583918812462417,
+      "structure": 1.71479596070308e-14,
+      "unmatched": 0.0
+    },
+    "loss": 7.8461625958192895
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "drone_reaching/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9840921391128019,
+      "transition": 0.015907860887194793,
+      "structure": 9.659991631153901e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.849792151836485
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "drone_reaching/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9835812188911882,
+      "transition": 0.016418781108812928,
+      "structure": 0.0,
+      "unmatched": 6.736527568412809e-15
+    },
+    "loss": 7.851091397220424
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "go2_stair_climb/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9855082347495759,
+      "transition": 0.01449176525041995,
+      "structure": 1.1477099614389855e-14,
+      "unmatched": 0.0
+    },
+    "loss": 7.901307572784623
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "go2_stair_climb/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9884726961354844,
+      "transition": 0.011527303864513559,
+      "structure": 4.238462829934531e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.900340939450165
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "go2_stair_climb/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.976255063281224,
+      "transition": 0.023744936718777806,
+      "structure": 0.0,
+      "unmatched": 4.499252245049974e-15
+    },
+    "loss": 7.851999415941727
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "husky_pick_place/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9837828635609156,
+      "transition": 0.01621713643908723,
+      "structure": 0.0,
+      "unmatched": 4.170275236248244e-15
+    },
+    "loss": 7.718929649015334
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "husky_pick_place/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9844687500478136,
+      "transition": 0.015531249952185772,
+      "structure": 9.933369094239622e-16,
+      "unmatched": 0.0
+    },
+    "loss": 7.702672435110194
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "husky_pick_place/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9824585965762354,
+      "transition": 0.017541403423761825,
+      "structure": 7.62489529457185e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.715366480242927
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "insertion/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9868124248010285,
+      "transition": 0.013187575198974791,
+      "structure": 0.0,
+      "unmatched": 5.563935813815424e-15
+    },
+    "loss": 7.730066177369658
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "insertion/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.982067545905687,
+      "transition": 0.017932454094305654,
+      "structure": 1.9270924321691318e-14,
+      "unmatched": 0.0
+    },
+    "loss": 7.8021814136915095
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "insertion/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9858057932234823,
+      "transition": 0.01419420677651073,
+      "structure": 1.8103894077249008e-14,
+      "unmatched": 0.0
+    },
+    "loss": 7.813209111974213
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "open_drawer/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9768688041925787,
+      "transition": 0.023131195807419055,
+      "structure": 7.60640517089734e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.8462859184611204
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "open_drawer/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9806825983148303,
+      "transition": 0.019317401685163813,
+      "structure": 1.4513098657750046e-14,
+      "unmatched": 0.0
+    },
+    "loss": 7.839063462576234
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "open_drawer/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9800662683708515,
+      "transition": 0.019933731629144566,
+      "structure": 1.0830517964465153e-14,
+      "unmatched": 0.0
+    },
+    "loss": 7.79682572543437
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "reaching/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9641344276665846,
+      "transition": 0.03586557233341231,
+      "structure": 8.621652681514811e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.83857629798496
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "reaching/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9843622302905559,
+      "transition": 0.01563776970944399,
+      "structure": 0.0,
+      "unmatched": 2.7629808170002164e-15
+    },
+    "loss": 7.838556820859623
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "reaching/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.981197840210466,
+      "transition": 0.01880215978952963,
+      "structure": 1.3965568927840355e-14,
+      "unmatched": 0.0
+    },
+    "loss": 7.872164233035074
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "rov_navigation/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 1.0,
+      "transition": 0.0,
+      "structure": 5.846118712542715e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.34795861751474
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "rov_navigation/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 1.0,
+      "transition": 0.0,
+      "structure": 9.074098567429277e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.63933803466473
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "rov_navigation/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 1.0,
+      "transition": 0.0,
+      "structure": 0.0,
+      "unmatched": 3.400058012914542e-16
+    },
+    "loss": 7.551648174283434
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "stacking/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9858911576444496,
+      "transition": 0.014108842355547654,
+      "structure": 6.797121790079764e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.5825653542962
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "stacking/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.990338843084708,
+      "transition": 0.009661156915291604,
+      "structure": 4.398063505856829e-16,
+      "unmatched": 0.0
+    },
+    "loss": 7.534142153868235
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "stacking/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9787290423995189,
+      "transition": 0.021270957600477026,
+      "structure": 9.582469419702996e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.439880990250161
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "stair_climb/s01",
+    "n_train": 639,
+    "weights": {
+      "state": 1.0,
+      "transition": 0.0,
+      "structure": 6.480878600667011e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.413293905694539
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "stair_climb/s02",
+    "n_train": 639,
+    "weights": {
+      "state": 0.999999999999998,
+      "transition": 4.336808689942018e-17,
+      "structure": 3.601509489001879e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.281461465887029
+  },
+  {
+    "platform": "isaac_sim",
+    "held_out": "stair_climb/s03",
+    "n_train": 639,
+    "weights": {
+      "state": 0.9999999999999984,
+      "transition": 0.0,
+      "structure": 2.5141229274220225e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.474837183014392
+  }
+]

@@ -1,0 +1,65 @@
+# Real Franka block stacking (FCI, 1 kHz, EE pose in the base frame):
+#   idle -> transfer -> place -> stacked
+# The grasped block is carried over the target stack (transfer), lowered onto
+# it (place: the block is within 5 cm of its placement) and left there
+# (stacked: the EE stays at the placement pose). Phases are kinematic; there
+# is no object state and no gripper signal in these logs.
+# The goal p_g is the reference's final EE position (goal.source
+# reference_final) = the placement pose of that scenario.
+# Force: the FCI estimate O_F_ext_hat_K drifts by up to ~5 N after the tare
+# during free transfer (pose-dependent bias), the size of the placement
+# contact (+3-4 N at the end of the reference), so the wrench does not mark
+# contact and is kept out of Phi (weight 0).
+#
+# Block size: the blocks are taken as ~5-6 cm cubes (tabletop stacking set; the
+# references lower the block 2.4-3.3 cm onto the stack). A block whose centre
+# lands within ~3 cm (about half a block width) of the reference placement still
+# rests on the block below.
+initial_label: idle
+goal: {source: reference_final}
+signals:
+  contact: force
+  tare_until_motion: true
+template: [motion_start, over_stack, stacked]
+phase_events:
+  motion_start: transfer
+  over_stack: place
+  stacked: stacked
+events:
+  # 1 cm/s held for 0.1 s: ~10x the pose speed noise at rest, below the
+  # 0.05-0.2 m/s transfer speeds of the references.
+  motion: {speed_on: 0.01, min_duration: 0.1}
+  predicates:
+    # Block over the stack: within 5 cm (about one block size) of the placement.
+    over_stack: {signal: goal_distance, op: '<=', value: 0.05, min_duration: 0.1, mode: every}
+    # Stacked: within 3 cm (half a block width, see header) of the placement
+    # for at least 1 s.
+    stacked:    {signal: goal_distance, op: '<=', value: 0.03, min_duration: 1.0, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}  # s; 100 samples at 1 kHz, the detector hold time
+  # Idle depends on when the program starts and the stacked time on when
+  # logging stops. The carry through free space can be run at any speed, so
+  # its duration is not a requirement; the placement (lowering onto the stack,
+  # which must be gentle to keep the stack standing) is timed.
+  relevance: {default: 1.0, idle: 0.0, transfer: 0.0, stacked: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s (weight 0, see feature_weights)
+  # One block width (~5 cm): a block placed a full width off the reference
+  # placement falls off the stack, so that deviation counts as fully different.
+  ee_displacement: 0.05       # m
+  exit_x: 0.05                # m
+  exit_y: 0.05
+  exit_z: 0.05
+  max_tilt: 0.1745            # rad (10 deg), block must be kept level to sit flat
+feature_weights:
+  # Carry speed is not a stacking requirement (see timing); the placement is
+  # scored by its timing and by exit_*/ee_displacement.
+  mean_ee_speed: 0.0
+  mean_force: 0.0             # estimated-wrench bias, not contact (see header)
+  max_force: 0.0
+  mean_torque: 0.0
+  torque_energy: 0.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.05, goal_distance: 0.05}   # m/s, m (one block width), m

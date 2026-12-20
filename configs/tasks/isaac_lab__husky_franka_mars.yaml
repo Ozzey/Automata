@@ -1,0 +1,93 @@
+# Isaac Lab Husky + Franka Panda mobile pick-and-place on a Mars-terrain scene
+# (RL policy + IK). Tracked frame = Franka EE (world frame); the object
+# position is recorded. No force, torque or gripper signal is recorded (masked).
+# The index has no goal for this task, so the object goal p_g is the scenario
+# reference's final object position (goal.source: reference_final_object).
+# Phases (ordered template, a missing event ends the sequence):
+#   idle      robot at rest before the first motion
+#   approach  base drives to the pick table, arm reaches over the object and descends to the grasp pose
+#   carry     object lifted off its table and transported by the base drive
+#   place     object resting at the goal on the destination table (within 2 cm of the reference set-down point, for 1 s)
+#   retreat   gripper opened and withdrawn from the object
+# Reference geometry: the object is lifted 0.18-0.22 m above its start height;
+# in the grasp the EE frame sits 0.09-0.11 m from the object centre and moves to
+# 0.28-0.30 m after the retreat; the object travels 1.71-1.79 m to the goal.
+initial_label: idle
+goal:
+  source: reference_final_object
+template: [motion_start, lift, place, retreat]
+phase_events:
+  motion_start: approach
+  lift: carry
+  place: place
+  retreat: retreat
+events:
+  # In the references the median EE speed while moving is 0.15 m/s, p95 0.23-0.25 m/s
+  # (base drive plus arm). Motion starts within 0.2 s of the recording start,
+  # so rest jitter is read at the episode end, after the retreat: the EE moves
+  # at 0.005-0.018 m/s in the last second of the references. 0.05 m/s (a third of
+  # the median moving speed, above the rest jitter) held for 0.2 s marks the
+  # first deliberate motion.
+  motion: {speed_on: 0.05, min_duration: 0.2}
+  predicates:
+    lift:
+      # Object at least 5 cm above its start height: clear of the table top
+      # (the references carry it 0.18-0.22 m up), held for 0.2 s.
+      signal: object_rise
+      op: '>='
+      value: 0.05
+      min_duration: 0.2
+      mode: every
+    place:
+      # Object centre within 2 cm of the goal (the reference's final object
+      # position), held for 1.0 s: the object rests on the destination table
+      # at the goal. 2 cm (a quarter of the 8 cm Franka gripper opening, so a
+      # fraction of the object width) is entered only in the last part of the
+      # descent onto the table: in the references the object enters the 2 cm
+      # sphere at 0.12-0.14 m/s, is at rest (object speed <= 0.01 m/s)
+      # 0.17-0.23 s later, the gripper starts to withdraw 1.19-1.28 s after the
+      # entry and the object then stays at the goal to the end of the recording
+      # (3.4-4.4 s in the 2 cm sphere).
+      signal: object_goal_distance
+      op: '<='
+      value: 0.02
+      min_duration: 1.0
+      mode: every
+    retreat:
+      # EE frame more than 0.20 m from the object centre: the gripper has let
+      # go and withdrawn (grasp offset 0.09-0.11 m, retreat pose 0.28-0.30 m in
+      # the references). mode every: the first onset at the start of the
+      # execution is not the retreat; the template takes the first onset after place.
+      signal: object_ee_distance
+      op: '>='
+      value: 0.20
+      min_duration: 0.2
+      mode: every
+timing:
+  rho: {default: 0.20}        # 20 % of the reference phase duration
+  # 0.25 s (30 samples at 120 Hz): well above the sample-level jitter of
+  # event times (one sample = 8.3 ms, min_duration windows 0.2 s). The
+  # reference idle phases last 0.19-0.21 s, but idle has timing relevance 0;
+  # the shortest timed reference phase is place (1.19-1.28 s), whose band
+  # rho*d is 0.24-0.26 s, so delta_min is a floor of the same size.
+  delta_min: {default: 0.25}
+  # The duration of holding/carrying and of the placement are requirements of
+  # the scripted task; the idle wait and the approach depend on start-up and
+  # the retreat ends with the recording, so they are not timed.
+  relevance: {default: 1.0, idle: 0.0, approach: 0.0, retreat: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s, motion tolerance: a third of the 0.15 m/s median moving EE speed
+  ee_displacement: 0.10       # m, EE path chord per phase
+  exit_x: 0.05                # m, EE pose at phase exit: one object width
+  exit_y: 0.05
+  exit_z: 0.05
+  object_displacement: 0.05   # m, one object width
+  object_exit_x: 0.05         # m, object position at phase exit: one object width
+  object_exit_y: 0.05
+  object_exit_z: 0.05
+  max_tilt: 0.1745            # rad (10 deg) of gripper orientation error
+guard_signature:
+  # Evidence at each event: horizontal EE speed, EE height change from the
+  # start, and the object's and EE's distance from the goal.
+  relevant: [xy_speed, z_displacement, object_goal_distance, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.05, object_goal_distance: 0.05, goal_distance: 0.10}

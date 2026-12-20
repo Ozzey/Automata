@@ -1,0 +1,59 @@
+# Isaac Lab quadrotor (Crazyflie model of the Isaac Lab quadcopter task), landing
+# with a TD3 policy, 120 Hz, tracked frame = base (pose only: pos_*, quat_*).
+# No force, torque or object signal is recorded.
+# Task: released in the air at the start point, descend and fly to the landing
+# point. The index has no goal_* for this task, so the landing point p_g is the
+# scenario reference's final base position (goal.source: reference_final).
+# Phases: descend (from release: initial drop, recovery and transit; the policy
+# is in motion from the first sample, so there is no hover phase) ->
+# final_approach (within 0.5 m of the landing point) -> arrive (within the
+# 0.15 m landing tolerance); tumble starts when attitude control is lost.
+# No template: every listed event starts a phase in time order. The goal phases
+# use nested radii of the same distance signal, so their first crossings are
+# ordered by construction. No rest phase: the episodes are truncated 1.8-3.7 s
+# after arrive and the base is not at rest (<= 0.02 m/s) for 1 s before the end
+# of every reference, so coming to rest is not part of this policy's reference behaviour.
+initial_label: descend
+goal: {source: reference_final}
+phase_events:
+  near_goal: final_approach
+  at_goal: arrive
+  attitude_lost: tumble
+events:
+  predicates:
+    near_goal:
+      signal: goal_distance
+      op: '<='
+      value: 0.5            # m, ~5 Crazyflie frame sizes: the final approach region of the landing point
+      min_duration: 0.1     # s, 12 samples at 120 Hz
+      mode: first
+    at_goal:
+      signal: goal_distance
+      op: '<='
+      value: 0.15           # m, landing tolerance: 1.5 Crazyflie frame sizes (0.092 m motor-to-motor)
+      min_duration: 0.1
+      mode: first
+    attitude_lost:
+      signal: tilt
+      op: '>='
+      value: 1.047          # rad (60 deg): the vertical thrust share cos(tilt) halves, beyond which a
+                            # quadrotor at moderate thrust-to-weight cannot hold altitude.
+                            # The references never exceed 8 deg.
+      min_duration: 0.05    # s, 6 samples
+      mode: first
+timing:
+  rho: {default: 0.20}      # 20 % of the reference phase duration
+  delta_min: {default: 0.10}  # s, 12 samples at 120 Hz
+  relevance:
+    default: 1.0
+    arrive: 0.0             # lasts until the episode is truncated
+feature_scales:
+  mean_ee_speed: 0.20       # m/s, ~1/3 of the reference transit speed (0.4-0.75 m/s)
+  ee_displacement: 0.15     # m, landing tolerance
+  exit_x: 0.15              # m, landing tolerance
+  exit_y: 0.15
+  exit_z: 0.15
+  max_tilt: 0.35            # rad (20 deg), well above the references' largest tilt (<= 8 deg)
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.20, z_displacement: 0.15, goal_distance: 0.15}   # m/s, m, m as above

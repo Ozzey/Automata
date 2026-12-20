@@ -1,0 +1,54 @@
+# Isaac Sim Franka Panda cube stacking (Lula IK + joint PD, 120 Hz, EE frame,
+# world coords): approach -> grasp -> carry -> above_stack -> place -> retreat.
+# Only the EE pose and the arm joints are recorded (no wrench, no gripper, no
+# cube position), so every phase is defined by where the EE is. The target pose
+# above the stack is the scenario reference's final EE pose (goal.source:
+# reference_final): the reference ends right above the stack after its retreat.
+initial_label: approach
+goal: {source: reference_final}
+template: [at_grasp_height, lifted, over_stack, at_place_height, retreated]
+phase_events:
+  at_grasp_height: grasp      # EE down at the cube on the table
+  lifted: carry               # EE lifted back above the table with the cube, moving to the stack
+  over_stack: above_stack     # EE within the stacking tolerance of the pose above the target cube
+  at_place_height: place      # EE down at the stacking height
+  retreated: retreat          # EE back up above the stack after releasing
+events:
+  motion: {speed_on: 0.01, min_duration: 0.1}   # m/s, s (package default); only used for the tare window
+  predicates:
+    # The references grasp the cube at EE z = 0.137-0.149 m (cube on the
+    # table) and stack it at z = 0.206-0.211 m (one cube higher). 0.17 m is
+    # the grasp height plus 2-3 cm and stays 4 cm below the stacking height.
+    at_grasp_height: {signal: z, op: '<=', value: 0.17, min_duration: 0.1, mode: every}
+    # Lifted: back above 0.25 m, half way between the stacking height (0.21 m)
+    # and the carry height of the references (0.34-0.40 m).
+    lifted: {signal: z, op: '>=', value: 0.25, min_duration: 0.1, mode: every}
+    # Over the stack: within 3 cm of the reference's final pose above the target
+    # cube, i.e. about half a cube edge (the cube is ~7 cm, the step between
+    # grasp and stacking height), so the carried cube overlaps the target cube.
+    # The references arrive 1.1-1.4 cm from it at the end of the carry.
+    over_stack: {signal: goal_distance, op: '<=', value: 0.03, min_duration: 0.1, mode: every}
+    # Placed: EE down to the stacking height of the references (0.206-0.211 m)
+    # plus 2 cm.
+    at_place_height: {signal: z, op: '<=', value: 0.23, min_duration: 0.1, mode: every}
+    # Retreated: back within the 3 cm tolerance of the pose above the stack.
+    retreated: {signal: goal_distance, op: '<=', value: 0.03, min_duration: 0.1, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}   # s, 12 samples at 120 Hz
+  # The scripted grasp, carry, alignment and placing durations are part of the
+  # task; the free-space approach from home and the time spent after the
+  # retreat (until the log ends) are not.
+  relevance: {default: 1.0, approach: 0.0, retreat: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05     # m/s, ~5% of the ~0.9 m/s peak speed of the references
+  ee_displacement: 0.03   # m, the 3 cm stacking tolerance
+  exit_x: 0.03            # m, the stacking tolerance: a phase ending 3 cm from the reference's end pose is fully different
+  exit_y: 0.03
+  exit_z: 0.03
+  max_tilt: 0.1745        # rad, 10 deg of gripper tilt
+guard_signature:
+  # Evidence at each transition: EE planar speed, height change and distance to
+  # the stacking pose; no wrench is recorded.
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.03, goal_distance: 0.03}

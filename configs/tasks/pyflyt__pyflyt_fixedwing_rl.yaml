@@ -1,0 +1,60 @@
+# PyFlyt Fixedwing waypoint flight (PPO policy), tracked frame = base, 30 Hz,
+# pose only (no force, torque or object signal; masked). The aircraft starts in
+# level flight at ~20 m/s, 9-12 m above the floor, and flies straight or in
+# one banked turn to the scenario waypoint. The reference logs end at the
+# closest approach, 0.4-0.5 m from the waypoint, after 1.0-1.4 s (30-42
+# samples).
+#
+# Phases (time order, no template, so phases follow the observed events):
+#   depart -> transit -> arrive
+# Additional phases:
+#   fall  : the aircraft loses more altitude than the waypoint tolerance
+#   upset : the body tilts beyond 60 deg
+#
+# p_g comes from the run metadata (goal_x/y/z of the index).
+initial_label: depart
+goal:
+  source: metadata
+phase_events:
+  midway: transit
+  arrive: arrive
+  fall: fall
+  upset: upset
+events:
+  # min_duration 0.0 on every predicate: at 30 Hz a reference flight lasts only
+  # 30-42 samples and arrive only a few, so no debounce beyond the 5-sample
+  # smoothing is applied.
+  predicates:
+    # Half of the initial straight-line distance to the waypoint covered
+    # (dimensionless; 0.5 = the geometric midpoint of the task).
+    midway: {signal: goal_progress, op: '>=', value: 0.5, min_duration: 0.0, mode: first}
+    # 2.0 m = the PyFlyt Fixedwing-Waypoints default goal_reach_distance, used
+    # as the waypoint tolerance. The references log 3-4 samples inside 2 m and
+    # end 0.4-0.5 m from the waypoint, at closest approach, so arrive is short.
+    arrive: {signal: goal_distance, op: '<=', value: 2.0, min_duration: 0.0, mode: first}
+    # Losing 2 m (the waypoint tolerance) below the start altitude: the
+    # waypoints of all three scenarios lie 0-2 m above the start, and the
+    # references never sink below their start altitude.
+    fall: {signal: z_delta_from_start, op: '<=', value: -2.0, min_duration: 0.0, mode: first}
+    # 60 deg: holding altitude at that bank needs a load factor 1/cos(60) = 2 g,
+    # beyond which a cruise-speed airframe sinks or departs controlled flight;
+    # the references bank at most 41 deg in their turns.
+    upset: {signal: tilt, op: '>=', value: 1.0472, min_duration: 0.0, mode: first}
+timing:
+  # rho 0.20 = the package default (tasks.default.timing.rho): each duration
+  # band is +-20 % of the phase duration (or delta_min, whichever is larger).
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}      # s, 3 samples at 30 Hz
+  # arrive: ends with the log (3-4 samples at the waypoint in the references),
+  # so its duration is set by where logging stops, not a task requirement.
+  relevance: {default: 1.0, arrive: 0.0}
+feature_scales:
+  mean_ee_speed: 2.0    # m/s, a tenth of the ~20 m/s cruise speed
+  ee_displacement: 2.0  # m, waypoint tolerance
+  exit_x: 2.0           # m, waypoint tolerance
+  exit_y: 2.0
+  exit_z: 2.0
+  max_tilt: 0.5236      # rad (30 deg), a typical turn bank; the references reach 6-41 deg
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 2.0, z_displacement: 2.0, goal_distance: 2.0}

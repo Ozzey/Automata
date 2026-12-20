@@ -1,0 +1,31 @@
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.4cm}c>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.3cm}rrr}
+\toprule
+\textbf{Platform} & \textbf{Task} & \textbf{Robot} & \textbf{Controller} & \textbf{Frame} & \textbf{Signals} & \textbf{Phases of the reference} & \textbf{Sc.} & \textbf{Succ.} & \textbf{Fail.} \\
+\midrule
+Isaac Lab & department stair climbing & unitree go2 & ppo & base & orientation, joints & lower third $\to$ middle third $\to$ upper third $\to$ top & 3 & 30 & 30 \\
+ & drone disturbance & quadrotor & rl policy & base & orientation & idle $\to$ depart $\to$ transit $\to$ hover at goal & 3 & 30 & 29 \\
+ & drone landing ppo & quadrotor & ppo & base & orientation & descend $\to$ final approach $\to$ arrive & 3 & 30 & 30 \\
+ & drone landing td3 & quadrotor & td3 & base & orientation & descend $\to$ final approach $\to$ arrive & 3 & 30 & 30 \\
+ & drone reaching & quadrotor & rl policy & base & orientation & idle $\to$ depart $\to$ transit $\to$ hover at goal & 3 & 30 & 30 \\
+ & g1 terrain locomotion & unitree g1 & rl policy & base & orientation, joints & first third $\to$ middle third $\to$ last third $\to$ arrive & 3 & 30 & 30 \\
+ & go2 stair climbing & unitree go2 & ppo & base & orientation, joints & lower third $\to$ middle third $\to$ upper third $\to$ top & 3 & 30 & 30 \\
+ & husky franka mars & husky + franka panda & rl policy+ik & ee & orientation, object, joints & idle $\to$ approach $\to$ carry $\to$ place $\to$ retreat & 3 & 30 & 30 \\
+ & husky pick place & husky + franka panda & rl policy+ik & ee & orientation, object, joints & idle $\to$ approach $\to$ carry $\to$ place $\to$ retreat & 3 & 30 & 29 \\
+ & open drawer & franka panda & rl policy+lula ik & ee & orientation, force, torque, joints & approach $\to$ grasp $\to$ pull $\to$ opened & 3 & 30 & 30 \\
+ & reaching & franka panda & rl policy+lula ik & ee & orientation, joints & reach $\to$ at goal & 3 & 30 & 30 \\
+ & rov navigation td3 & bluerov2 heavy & td3 & base & orientation & transit $\to$ midcourse $\to$ approach $\to$ arrive & 3 & 30 & 30 \\
+ & stair climb & unitree g1 & rl policy & base & orientation, joints & walk $\to$ stair 1 $\to$ stair 2 $\to$ top & 3 & 30 & 30 \\
+\midrule
+Gym-PyBullet-Drones & drone landing ppo & crazyflie cf2x & ppo+dsl pid & base & orientation & hover $\to$ descend $\to$ final approach $\to$ arrive $\to$ touchdown & 3 & 30 & 30 \\
+ & drone landing td3 & crazyflie cf2x & td3+dsl pid & base & orientation & hover $\to$ descend $\to$ final approach $\to$ arrive $\to$ touchdown & 3 & 30 & 30 \\
+ & drone pid & crazyflie cf2x & dsl pid & base & orientation & hover $\to$ transit $\to$ final approach $\to$ arrive & 3 & 30 & 30 \\
+ & drone rl & crazyflie cf2x & ppo+dsl pid & base & orientation & hover $\to$ transit $\to$ final approach $\to$ arrive & 3 & 30 & 30 \\
+\midrule
+PyFlyt & pyflyt fixedwing rl & pyflyt fixedwing & ppo & base & orientation & depart $\to$ transit $\to$ arrive & 3 & 30 & 30 \\
+ & pyflyt quadx rl & pyflyt quadx & ppo & base & orientation & depart $\to$ transit $\to$ arrive & 3 & 30 & 30 \\
+\midrule
+Unity & drone racing & quadrotor & ppo & base & orientation & idle $\to$ depart $\to$ transit $\to$ finish & 3 & 30 & 30 \\
+\midrule
+\multicolumn{7}{l}{\textbf{Total}: 45 tasks} & 131 & 1372 & 1297 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,38 @@
+[
+  {
+    "platform": "unity",
+    "held_out": "drone_racing/s01",
+    "n_train": 40,
+    "weights": {
+      "state": 0.5669634130118437,
+      "transition": 0.43303658698815634,
+      "structure": 2.16392227007035e-16,
+      "unmatched": 5.7462715141731735e-18
+    },
+    "loss": 0.8132934987471602
+  },
+  {
+    "platform": "unity",
+    "held_out": "drone_racing/s02",
+    "n_train": 40,
+    "weights": {
+      "state": 0.0,
+      "transition": 1.0,
+      "structure": 4.651459492810652e-16,
+      "unmatched": 0.0
+    },
+    "loss": 0.9095202421334573
+  },
+  {
+    "platform": "unity",
+    "held_out": "drone_racing/s03",
+    "n_train": 40,
+    "weights": {
+      "state": 0.0,
+      "transition": 1.0,
+      "structure": 8.925390236432047e-17,
+      "unmatched": 1.8344700758454735e-16
+    },
+    "loss": 0.8279014484295055
+  }
+]

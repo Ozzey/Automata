@@ -1,0 +1,146 @@
+[
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_landing_ppo/s01",
+    "n_train": 220,
+    "weights": {
+      "state": 0.0,
+      "transition": 1.0,
+      "structure": 3.3029134982598407e-15,
+      "unmatched": 0.0
+    },
+    "loss": 1.0058485927484275
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_landing_ppo/s02",
+    "n_train": 220,
+    "weights": {
+      "state": 5.684341886080802e-14,
+      "transition": 1.0,
+      "structure": 0.0,
+      "unmatched": 0.0
+    },
+    "loss": 1.0044506995786544
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_landing_ppo/s03",
+    "n_train": 220,
+    "weights": {
+      "state": 9.020562075079397e-15,
+      "transition": 0.9999999999999661,
+      "structure": 0.0,
+      "unmatched": 2.5202062658991053e-14
+    },
+    "loss": 0.9983354151632711
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_landing_td3/s01",
+    "n_train": 220,
+    "weights": {
+      "state": 8.215650382226158e-15,
+      "transition": 1.0,
+      "structure": 1.942890293094024e-16,
+      "unmatched": 0.0
+    },
+    "loss": 1.004628765971081
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_landing_td3/s02",
+    "n_train": 220,
+    "weights": {
+      "state": 3.091971123581061e-14,
+      "transition": 0.9999999999999605,
+      "structure": 0.0,
+      "unmatched": 1.3655743202889425e-14
+    },
+    "loss": 1.0047456072195025
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_landing_td3/s03",
+    "n_train": 220,
+    "weights": {
+      "state": 5.617728504603292e-14,
+      "transition": 1.0,
+      "structure": 0.0,
+      "unmatched": 0.0
+    },
+    "loss": 1.0004997046383495
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_pid/s01",
+    "n_train": 220,
+    "weights": {
+      "state": 4.091171845743702e-14,
+      "transition": 1.0,
+      "structure": 0.0,
+      "unmatched": 0.0
+    },
+    "loss": 0.9961550457433485
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_pid/s02",
+    "n_train": 220,
+    "weights": {
+      "state": 0.0,
+      "transition": 0.9999999999999174,
+      "structure": 7.216449660063518e-16,
+      "unmatched": 1.0025313912365164e-13
+    },
+    "loss": 1.0204848800336328
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_pid/s03",
+    "n_train": 220,
+    "weights": {
+      "state": 2.7894353493707058e-14,
+      "transition": 1.0,
+      "structure": 0.0,
+      "unmatched": 0.0
+    },
+    "loss": 1.0296813816440387
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_rl/s01",
+    "n_train": 220,
+    "weights": {
+      "state": 1.4646617252367378e-13,
+      "transition": 1.0,
+      "structure": 0.0,
+      "unmatched": 0.0
+    },
+    "loss": 1.0319693419967682
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_rl/s02",
+    "n_train": 220,
+    "weights": {
+      "state": 0.0,
+      "transition": 0.9999999999998445,
+      "structure": 4.107825191113079e-15,
+      "unmatched": 2.170486013142181e-13
+    },
+    "loss": 1.0399672002962908
+  },
+  {
+    "platform": "gym_pybullet_drones",
+    "held_out": "drone_rl/s03",
+    "n_train": 220,
+    "weights": {
+      "state": 0.0,
+      "transition": 0.9999999999999449,
+      "structure": 3.747002708109903e-15,
+      "unmatched": 7.338574192772285e-14
+    },
+    "loss": 1.0184436289120176
+  }
+]

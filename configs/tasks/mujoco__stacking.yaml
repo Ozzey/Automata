@@ -1,0 +1,76 @@
+# MuJoCo KUKA 7-DoF cube stacking (joint_waypoint_pd, 1 kHz, EE frame, world
+# coords, external EE wrench): approach -> grasp -> carry -> place -> release -> retreat.
+#
+# Contact signal F = the external EE force after the tare (rest window before
+# the first motion). The carried cube loads the EE: in the references |F|
+# rises from <= ~5 N (configuration-dependent drift of the unloaded arm) to
+# ~15 N once the cube is lifted, stays at ~10.5 N while the cube rests on the
+# stack with the gripper closed, and returns to ~5 N on release. So 'grasp'
+# starts when the cube load appears, 'carry' when the loaded EE rises, 'place'
+# when the EE is down at the stacking height, 'release' when the load
+# disappears and 'retreat' when the EE is back at the pose above the stack.
+#
+# The pose above the stack is the scenario reference's final EE pose
+# (goal.source: reference_final): the reference ends right above the stack
+# after its retreat.
+initial_label: approach
+goal: {source: reference_final}
+signals:
+  # The scripted arm moves from the first sample, so the rest window before the
+  # first motion onset (tare_until_motion) is empty and nothing would be
+  # removed: the unloaded gripper would read ~11.8 N and the held cube ~3.4 N,
+  # the reverse of the levels above. Tare instead on the first 0.25 s, during
+  # which the gripper is empty in every execution (levels measured on the
+  # scenario-1 executions: ~4.5 N unloaded, ~15 N with the cube).
+  tare_until_motion: false
+  tare_duration: 0.25
+template: [contact_onset, lift_onset, at_place_height, contact_release, retreated]
+phase_events:
+  contact_onset: grasp
+  lift_onset: carry
+  at_place_height: place
+  contact_release: release
+  retreated: retreat
+events:
+  # 1 cm/s for 0.1 s (100 samples at 1 kHz): the package default motion threshold.
+  motion: {speed_on: 0.01, min_duration: 0.1}
+  contact:
+    force_on: 10.0          # N, two thirds of the ~15 N cube load, above the <= 6 N unloaded drift
+    hysteresis_ratio: 0.75  # off at 7.5 N, half the load: the cube resting on the stack (~10.5 N) still counts as held
+    min_duration: 0.1       # s, 100 samples
+    fill_gap_duration: 0.1  # s
+    max_height: null
+  # Lift: the loaded EE 3 cm above the grasp height (package default), i.e.
+  # the cube clear of the table by more than the controller's tracking noise.
+  lift: {min_rise: 0.03, require_contact: true}
+  predicates:
+    # Stacking height: the references put the cube on the stack with the EE
+    # at z = 0.492-0.494 m (the grasp height on the table is 0.413-0.422 m,
+    # one ~7 cm cube lower). 0.51 m = stacking height + ~2 cm.
+    # The template only accepts it after the carry has started.
+    at_place_height: {signal: z, op: '<=', value: 0.51, min_duration: 0.1, mode: every}
+    # Back above the stack: within 3 cm (about half the ~7 cm cube edge) of the
+    # reference's final pose.
+    retreated: {signal: goal_distance, op: '<=', value: 0.03, min_duration: 0.1, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}   # s, 100 samples at 1 kHz
+  # The scripted grasp, carry, place and release durations are part of the
+  # task; the approach from home and the time after the retreat (until the
+  # fixed end of the log) are not.
+  relevance: {default: 1.0, approach: 0.0, retreat: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05     # m/s, ~15% of the ~0.35 m/s peak speed of the references
+  ee_displacement: 0.03   # m, the 3 cm stacking tolerance
+  exit_x: 0.03            # m, the stacking tolerance: a phase ending 3 cm from the reference's end pose is fully different
+  exit_y: 0.03
+  exit_z: 0.03
+  mean_force: 5.0         # N, one third of the ~15 N cube load
+  max_force: 10.0         # N, two thirds of the cube load (the contact threshold)
+  mean_torque: 0.1        # N m, ~60% of the ~0.17 N m wrist moment of the loaded references
+  max_tilt: 0.1745        # rad, 10 deg of gripper tilt
+guard_signature:
+  # Evidence at each transition: the cube load, wrist moment, EE planar speed,
+  # height change and distance to the pose above the stack.
+  relevant: [force_norm, moment_norm, xy_speed, z_displacement, goal_distance]
+  scales: {force_norm: 5.0, moment_norm: 0.1, xy_speed: 0.05, z_displacement: 0.03, goal_distance: 0.03}

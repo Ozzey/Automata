@@ -1,0 +1,45 @@
+# Real Unitree G1 + Dex3-1, pick a trash bag off the floor with the left hand
+# (mncai/G1_Dex3_Trash_LocoManipulation, pick phase): approach (kneel and reach)
+# -> grasp, with a release and a new grasp for every further attempt.
+#
+# No force or tactile sensing is recorded. The contact signal F is the closure
+# of the left Dex3 hand: the vector of its seven joint angles measured from the
+# open pose (0 rad), so |F| is the hand closure in rad. pos_* is the left wrist
+# in the robot frame. Torque and object state are not recorded and are masked.
+#
+# Constants come from the Dex3 range: the open hand reads |F| ~ 0.05 rad and a
+# hand closed on the bag ~ 2.5 rad.
+initial_label: approach
+signals:
+  contact: gripper
+  gripper_columns: [hand_joint_pos_0, hand_joint_pos_1, hand_joint_pos_2, hand_joint_pos_3,
+                    hand_joint_pos_4, hand_joint_pos_5, hand_joint_pos_6]
+  gripper_open: 0.0           # rad, open Dex3 pose
+# No template: phases follow the observed events, so a release and a new grasp
+# (a further attempt) appear as additional phases.
+phase_events:
+  contact_onset: grasp
+  contact_release: release
+events:
+  motion: {speed_on: 0.02, min_duration: 0.2}
+  contact:
+    force_on: 1.0             # rad of hand closure
+    hysteresis_ratio: 0.5     # released below 0.5 rad
+    min_duration: 0.2         # s
+    fill_gap_duration: 0.1    # s
+    max_height: null
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.30}  # s
+  # The pick phase starts after the walk, so the approach is the kneel-and-reach
+  # motion of the task, not travel that depends on the start position. Set
+  # explicitly because the default relevance for approach is 0.0.
+  relevance: {default: 1.0, approach: 1.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s
+  mean_force: 0.5             # rad of hand closure
+  max_force: 0.5              # rad of hand closure
+  ee_displacement: 0.05       # m
+guard_signature:
+  relevant: [force_norm, xy_speed, z_displacement]
+  scales: {force_norm: 0.5, xy_speed: 0.05, z_displacement: 0.05}

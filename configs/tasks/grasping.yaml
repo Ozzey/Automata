@@ -1,0 +1,42 @@
+# Franka + Allegro grasp-and-lift: home -> reach -> grasp -> lift.
+# The rig has no wrist force-torque sensor, so the contact signal F is the
+# vector of the fingertip tactile channels (tactile units). Torque and object
+# state are not recorded and are masked.
+#
+# Set from the reference trajectory and the task geometry: free motion reads
+# tactile < 10 with spikes up to ~63; the grasp reaches 600-1460 and holds
+# ~130-175; the object sits at z ~ 0.29 m and free motion stays above 0.45 m.
+initial_label: home
+signals:
+  contact: tactile
+  tare_duration: 1.0          # s at home, hand open; sensors read up to ~70 at rest
+  tare_clip_negative: true
+# Ordered template: reach, grasp, lift. Grasp-and-lift has no release phase.
+template: [motion_start, contact_onset, lift_onset]
+phase_events:
+  motion_start: reach
+  contact_onset: grasp
+  lift_onset: lift
+events:
+  motion: {speed_on: 0.01, min_duration: 0.3}
+  contact:
+    force_on: 70.0            # tactile units, above free-motion spikes
+    hysteresis_ratio: 0.5
+    min_duration: 0.5         # s, rejects short spikes
+    fill_gap_duration: 0.5
+    max_height: 0.35          # m, object region
+  lift:
+    min_rise: 0.03            # m above the grasp height
+    require_contact: false    # kinematic lift; the template already requires a grasp
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.25}                       # s, ~4 samples at 16 Hz
+  relevance: {default: 1.0, home: 0.0, reach: 0.0}  # idle and free-space timing are not requirements
+feature_scales:
+  mean_ee_speed: 0.02         # m/s
+  mean_force: 50.0            # tactile units
+  max_force: 200.0            # tactile units
+  ee_displacement: 0.03       # m
+guard_signature:
+  relevant: [force_norm, xy_speed, z_displacement]
+  scales: {force_norm: 50.0, xy_speed: 0.02, z_displacement: 0.03}

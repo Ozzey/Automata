@@ -1,0 +1,65 @@
+# Unity quadrotor racing run (PPO policy), tracked frame = base, 120 Hz, pose
+# only (no force, torque or object signal; masked). The drone starts hovering
+# about 1-2 m above the floor, accelerates to ~3 m/s and races along a gate
+# course to the finish, where the log ends (the references last 2.0-2.5 s).
+#
+# Gate positions are not logged, so progress along the course is measured
+# toward the finish: p_g is the final position of the scenario reference
+# (goal_* is not in the index for this task).
+#
+# Phases (time order, no template, so phases follow the observed events):
+#   idle -> depart -> transit -> finish
+# Additional phases:
+#   upset    : the body tilts beyond 60 deg (loss of controlled flight)
+#   grounded : the drone comes down to the floor
+initial_label: idle
+goal:
+  source: reference_final
+phase_events:
+  motion_start: depart
+  midway: transit
+  finish: finish
+  upset: upset
+  grounded: grounded
+events:
+  # Hover drift before the start stays below 0.1 m/s; the race speed is
+  # ~3 m/s. 0.25 m/s sustained for 0.1 s (12 samples) is the start of the run.
+  motion: {speed_on: 0.25, min_duration: 0.10}
+  predicates:
+    # Half of the initial straight-line distance to the finish covered
+    # (dimensionless; 0.5 = the geometric midpoint of the course). 0.05 s
+    # (6 samples at 120 Hz) is a debounce against a single-sample crossing; a
+    # racing leg at ~3 m/s lasts 0.5-1.2 s.
+    midway: {signal: goal_progress, op: '>=', value: 0.5, min_duration: 0.05, mode: first}
+    # Finish tolerance 0.5 m: half the opening of a 1 m racing gate. The 1 m
+    # gate opening is assumed (a common drone-racing gate size): the Unity
+    # course geometry is not documented in the dataset. The log ends at the
+    # finish, so the phase lasts only a few samples.
+    finish: {signal: goal_distance, op: '<=', value: 0.5, min_duration: 0.0, mode: first}
+    # 60 deg tilt: a quadrotor then keeps at most cos(60) = 50 % of its thrust
+    # vertical and cannot hold altitude; the references bank at most 31 deg
+    # while accelerating. 0.05 s (6 samples at 120 Hz) rejects a single-sample
+    # attitude glitch; a real loss of attitude lasts far longer.
+    upset: {signal: tilt, op: '>=', value: 1.0472, min_duration: 0.05, mode: first}
+    # The course is flown 1.1-2.0 m above the floor (references); z <= 0.3 m
+    # is the drone at the floor (the 5-sample smoothing and the log ending at
+    # impact keep the logged height a few cm to 0.2 m above z = 0).
+    grounded: {signal: z, op: '<=', value: 0.30, min_duration: 0.0, mode: first}
+timing:
+  # rho 0.20 = the package default (tasks.default.timing.rho): each duration
+  # band is +-20 % of the phase duration (or delta_min, whichever is larger).
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}      # s, 12 samples at 120 Hz
+  # Racing is timed: every flight phase duration is a requirement. idle is the
+  # wait before the start signal; finish ends with the log.
+  relevance: {default: 1.0, idle: 0.0, finish: 0.0}
+feature_scales:
+  mean_ee_speed: 0.5    # m/s, a sixth of the ~3 m/s race speed
+  ee_displacement: 0.5  # m, gate tolerance
+  exit_x: 0.5           # m, gate tolerance
+  exit_y: 0.5
+  exit_z: 0.5
+  max_tilt: 0.2618      # rad (15 deg), half the references' largest bank
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.5, z_displacement: 0.5, goal_distance: 0.5}

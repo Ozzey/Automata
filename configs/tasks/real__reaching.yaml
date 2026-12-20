@@ -1,0 +1,57 @@
+# Real Franka free-space reach (FCI, 1 kHz, EE pose in the base frame):
+#   idle -> reach -> near_goal -> at_goal
+# Phases are kinematic. The task is contact-free and the logged wrench is the
+# FCI estimate O_F_ext_hat_K, whose pose-dependent bias (1.5-6.4 N at rest, and
+# up to ~7 N after the tare while the arm moves freely) is not contact; force
+# and torque are therefore kept out of Phi (weight 0).
+# The goal p_g is the reference's final EE position (goal.source
+# reference_final): the target of the reach in that scenario.
+initial_label: idle
+goal: {source: reference_final}
+signals:
+  contact: force
+  tare_until_motion: true     # rest offset of the wrench removed up to motion onset
+template: [motion_start, near_goal, at_goal]
+phase_events:
+  motion_start: reach
+  near_goal: near_goal
+  at_goal: at_goal
+events:
+  # 1 cm/s held for 0.1 s: ~10x the speed noise of the 1 kHz FCI pose at rest
+  # (< 1 mm/s) and well below the fast (0.1-0.2 m/s) and slow
+  # (0.02-0.04 m/s) reach speeds of the references.
+  motion: {speed_on: 0.01, min_duration: 0.1}
+  predicates:
+    # Terminal approach: the EE is within 10 cm of the target, i.e. inside the
+    # final decelerating part of the reach (the references slow below 0.1 m/s
+    # within the last ~10 cm).
+    near_goal: {signal: goal_distance, op: '<=', value: 0.10, min_duration: 0.1, mode: every}
+    # Target reached: within 2 cm of the target (reach tolerance, about half
+    # the Franka gripper finger length) and held for 1 s, so a pass-through
+    # does not count.
+    at_goal:   {signal: goal_distance, op: '<=', value: 0.02, min_duration: 1.0, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}  # s; 100 samples at 1 kHz, the detector hold time
+  # The wait before motion depends on when the operator starts the program and
+  # the time at the goal on when logging stops: neither is a requirement. The
+  # reach and the terminal approach are timed.
+  relevance: {default: 1.0, idle: 0.0, at_goal: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s, a quarter of the 0.2 m/s programmed peak speed
+  ee_displacement: 0.02       # m, reach tolerance (as at_goal)
+  exit_x: 0.02                # m, reach tolerance
+  exit_y: 0.02
+  exit_z: 0.02
+  max_tilt: 0.1745            # rad (10 deg), EE orientation tolerance of a reach
+feature_weights:
+  # Estimated wrench: bias, not contact (see header).
+  mean_force: 0.0
+  max_force: 0.0
+  mean_torque: 0.0
+  torque_energy: 0.0
+guard_signature:
+  # Evidence at a phase entry: where the EE is relative to the target and how
+  # it moves. The wrench is excluded (bias).
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.02, goal_distance: 0.02}

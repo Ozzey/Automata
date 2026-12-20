@@ -1,0 +1,3 @@
+# Fallback for tasks without their own file: approach -> contact -> manipulate -> release.
+phase_events:
+  manipulation_onset: manipulate

@@ -1,0 +1,62 @@
+# PyFlyt QuadX waypoint flight (PPO policy), tracked frame = base, 30 Hz, pose
+# only (no force, torque or object signal; masked). The drone starts in the air
+# about 1 m above the floor, already moving, and flies one aggressive climbing
+# dash to the scenario waypoint. The reference logs end at the closest
+# approach, 0.09 m from the waypoint, after ~1 s.
+#
+# Phases (time order, no template, so phases follow the observed events):
+#   depart -> transit -> arrive
+# Additional phases:
+#   upset    : the body tilts beyond 60 deg (loss of controlled flight)
+#   fall     : the drone drops well below its start height toward the floor
+#
+# p_g comes from the run metadata (goal_x/y/z of the index).
+initial_label: depart
+goal:
+  source: metadata
+phase_events:
+  midway: transit
+  arrive: arrive
+  upset: upset
+  fall: fall
+events:
+  # min_duration 0.0 on every predicate: at 30 Hz a reference flight lasts only
+  # about 30 samples and arrive only a few, so no debounce beyond the 5-sample
+  # smoothing is applied.
+  predicates:
+    # Half of the initial straight-line distance to the waypoint covered
+    # (dimensionless; 0.5 = the geometric midpoint of the task).
+    midway: {signal: goal_progress, op: '>=', value: 0.5, min_duration: 0.0, mode: first}
+    # 0.2 m = the PyFlyt QuadX-Waypoints default goal_reach_distance, used as
+    # the waypoint tolerance. The references log 2-3 samples inside 0.2 m and
+    # end 0.09 m from the waypoint, at closest approach, so arrive is short.
+    arrive: {signal: goal_distance, op: '<=', value: 0.20, min_duration: 0.0, mode: first}
+    # 60 deg tilt: a quadrotor then keeps at most cos(60) = 50 % of its thrust
+    # vertical and cannot hold altitude; the references bank up to 46 deg in
+    # their dash, so 60 deg is beyond any commanded attitude.
+    upset: {signal: tilt, op: '>=', value: 1.0472, min_duration: 0.0, mode: first}
+    # The waypoints of all three scenarios lie 1.0-1.2 m above the start and the
+    # references never descend below their start height. Losing 0.5 m below the
+    # start (half of the ~1 m start height above the floor) is falling, not
+    # flying to the waypoint. (The floor itself, z = 0, is reached on the last
+    # logged sample and the 5-sample smoothing hides it, so the drop below the
+    # start is the robust observable of the fall.)
+    fall: {signal: z_delta_from_start, op: '<=', value: -0.5, min_duration: 0.0, mode: first}
+timing:
+  # rho 0.20 = the package default (tasks.default.timing.rho): each duration
+  # band is +-20 % of the phase duration (or delta_min, whichever is larger).
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}      # s, 3 samples at 30 Hz
+  # arrive: ends with the log (2-3 samples at the waypoint in the references),
+  # so its duration is set by where logging stops, not a task requirement.
+  relevance: {default: 1.0, arrive: 0.0}
+feature_scales:
+  mean_ee_speed: 0.5    # m/s, about a sixth of the reference dash speed (~3.4 m/s)
+  ee_displacement: 0.2  # m, goal tolerance
+  exit_x: 0.2           # m, goal tolerance
+  exit_y: 0.2
+  exit_z: 0.2
+  max_tilt: 0.2618      # rad (15 deg), a third of the references' largest bank
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.5, z_displacement: 0.2, goal_distance: 0.2}

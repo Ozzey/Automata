@@ -1,0 +1,77 @@
+# Isaac Sim Husky + Franka Panda mobile pick-and-place (scripted: wheel pose
+# feedback + Lula IK): idle -> approach -> carry -> place -> retreat (ordered
+# template, a missing event ends the sequence). The tracked frame is the Franka
+# EE (world frame); the object position is recorded; the object goal p_g is
+# given per scenario in the index (goal_x/y/z, object centre on the destination
+# table). No force, torque or gripper signal is recorded (masked).
+# Constants come from the robot/task geometry and the scenario references: the
+# references lift the object 0.26-0.29 m above its start height; in the grasp
+# the EE frame sits 0.11 m from the object centre and 0.28 m after the retreat;
+# the object travels 1.71-1.78 m from its pick table to the goal.
+initial_label: idle           # robot at rest before the first motion
+goal:
+  source: metadata            # object goal of the scenario (index goal_x/y/z)
+template: [motion_start, lift, place, retreat]
+phase_events:
+  motion_start: approach      # arm reaches over the object and descends to the grasp pose
+  lift: carry                 # object lifted off its table and transported by the base drive
+  place: place                # object resting at the goal on the destination table
+  retreat: retreat            # gripper opened and withdrawn from the object
+events:
+  # Free-space arm and base motion is 0.1-0.6 m/s; simulator jitter at rest is
+  # < 0.01 m/s. 0.05 m/s held for 0.2 s marks the first deliberate motion.
+  motion: {speed_on: 0.05, min_duration: 0.2}
+  predicates:
+    lift:
+      # Object at least 5 cm above its start height: clear of the table top
+      # (the references carry it 0.26-0.29 m up), held for 0.2 s so a bump of
+      # the object is not a lift.
+      signal: object_rise
+      op: '>='
+      value: 0.05
+      min_duration: 0.2
+      mode: every
+    place:
+      # Object centre within 5 cm of the goal, i.e. within about one object
+      # width (the object fits the 8 cm Franka gripper opening), and staying
+      # there for 1 s: a placed object rests at the goal.
+      signal: object_goal_distance
+      op: '<='
+      value: 0.05
+      min_duration: 1.0
+      mode: every
+    retreat:
+      # EE frame more than 0.20 m from the object centre: the gripper has let
+      # go and withdrawn (grasp offset 0.11 m, retreat pose 0.28 m in the
+      # references). mode every: the first onset at the start of the execution
+      # is not the retreat; the template takes the first onset after place.
+      signal: object_ee_distance
+      op: '>='
+      value: 0.20
+      min_duration: 0.2
+      mode: every
+timing:
+  rho: {default: 0.20}        # 20 % of the reference phase duration
+  # 0.25 s (30 samples at 120 Hz): below the shortest reference phase and
+  # above the sample-level jitter of event times.
+  delta_min: {default: 0.25}
+  # The duration of holding/carrying and of the placement are requirements of
+  # the scripted task; the idle wait and the approach depend on start-up and
+  # the retreat ends with the recording, so they are not timed.
+  relevance: {default: 1.0, idle: 0.0, approach: 0.0, retreat: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s, motion tolerance (well below the 0.2 m/s drive speed)
+  ee_displacement: 0.10       # m, EE path chord per phase
+  exit_x: 0.05                # m, EE pose at phase exit: one object width
+  exit_y: 0.05
+  exit_z: 0.05
+  object_displacement: 0.05   # m, one object width
+  object_exit_x: 0.05         # m, object position at phase exit: the place tolerance
+  object_exit_y: 0.05
+  object_exit_z: 0.05
+  max_tilt: 0.1745            # rad (10 deg) of gripper orientation error
+guard_signature:
+  # Evidence at each event: horizontal EE speed, EE height change from the
+  # start, and the object's and EE's distance from the goal.
+  relevant: [xy_speed, z_displacement, object_goal_distance, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.05, object_goal_distance: 0.05, goal_distance: 0.10}

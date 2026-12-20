@@ -1,0 +1,25 @@
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Platform} & $N$ & $M_1$/$M_6$ & $M_2$ & $M_3$ & $M_4$ & $M_5$ & $M_7$ & $M_8$ \\
+\midrule
+\multicolumn{9}{l}{\emph{Held-out scenarios (scenarios 2 and 3)}} \\
+\quad Real robot & 238 & \textbf{0.99} & 0.95 & 0.95 & 0.98 & 0.96 & 0.98 & 0.96 \\
+\quad Isaac Sim & 439 & \textbf{1.00} & 0.97 & 0.97 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.99 \\
+\quad MuJoCo & 230 & \textbf{0.99} & 0.93 & 0.85 & 0.98 & 0.98 & 0.98 & 0.96 \\
+\quad Isaac Lab & 518 & \textbf{1.00} & 0.94 & 0.88 & 0.99 & \textbf{1.00} & 0.99 & 0.99 \\
+\quad Gym-PyBullet-Drones / PyFlyt & 240 & \textbf{1.00} & 0.97 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+\quad Unity & 40 & \textbf{1.00} & 0.85 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+\midrule
+\multicolumn{9}{l}{\emph{Development scenario (scenario~1, thresholds chosen here)}} \\
+\quad Real robot & 119 & \textbf{1.00} & 0.99 & 0.91 & \textbf{1.00} & \textbf{1.00} & 0.99 & \textbf{1.00} \\
+\quad Isaac Sim & 220 & \textbf{1.00} & 0.96 & 0.98 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.99 \\
+\quad MuJoCo & 113 & \textbf{1.00} & 0.95 & 0.88 & \textbf{1.00} & 0.99 & \textbf{1.00} & 0.97 \\
+\quad Isaac Lab & 260 & \textbf{1.00} & 0.97 & 0.89 & 0.99 & \textbf{1.00} & 0.99 & \textbf{1.00} \\
+\quad Gym-PyBullet-Drones / PyFlyt & 120 & \textbf{1.00} & 0.98 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+\quad Unity & 20 & \textbf{1.00} & 0.85 & 0.90 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.95 \\
+\midrule
+\multicolumn{9}{l}{\emph{Single-scenario real tasks (no held-out scenario)}} \\
+\quad G1 bag picking & 94 & \textbf{1.00} & 0.89 & 0.26 & 0.23 & 0.59 & 0.40 & 0.33 \\
+\quad Franka--Allegro grasping & 18 & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} \\
+\bottomrule
+\end{tabular}

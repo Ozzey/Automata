@@ -1,0 +1,66 @@
+# Real Franka microwave-door opening (dataset task open_left_cabinet; FCI, 1 kHz, EE pose in the base frame):
+#   idle -> reach -> grasp -> opening -> opened
+# The gripper moves to the handle (reach), turns the wrist to the handle grasp
+# orientation and grasps (grasp), swings the door open (opening: the last 8 cm
+# of the handle path) and holds the handle at the open pose (opened). Phases
+# are kinematic.
+#
+# Wrist orientation: every reference starts with the gripper pointing down
+# (tilt 167-179 deg from world z) and grasps the handle with the wrist turned to
+# 92-137 deg; a turn of 30 deg away from pointing down (tilt <= 150 deg) is
+# therefore the handle grasp orientation, not wrist jitter.
+# Goal p_g: the reference's final EE position (goal.source reference_final),
+# i.e. the handle at the open door position in that scenario.
+# The references move the handle 13.5-15.7 cm from the closed to the open door.
+# Force: the FCI estimate O_F_ext_hat_K drifts by 5-8 N after the tare during
+# free motion (pose-dependent bias), as large as the pull force, so the wrench
+# does not mark the grasp or the pull and is kept out of Phi (weight 0).
+initial_label: idle
+goal: {source: reference_final}
+signals:
+  contact: force
+  tare_until_motion: true
+template: [motion_start, grasp_orientation, opening, opened]
+phase_events:
+  motion_start: reach
+  grasp_orientation: grasp
+  opening: opening
+  opened: opened
+events:
+  # 1 cm/s held for 0.1 s: ~10x the pose speed noise at rest, below the
+  # fast (0.1 m/s) and slow (0.02-0.03 m/s) motion speeds.
+  motion: {speed_on: 0.01, min_duration: 0.1}
+  predicates:
+    # Wrist turned to the handle grasp orientation (see header), held 0.2 s.
+    grasp_orientation: {signal: tilt, op: '<=', value: 2.618, min_duration: 0.2, mode: every}   # rad = 150 deg
+    # Door being opened: handle within 8 cm of the open pose, shorter than
+    # every reference handle path (13.5-15.7 cm), so it lies inside the pull.
+    opening: {signal: goal_distance, op: '<=', value: 0.08, min_duration: 0.1, mode: every}
+    # Opened: handle within 2 cm of the reference open pose (about the handle
+    # thickness / half the finger length) for 1 s.
+    opened:  {signal: goal_distance, op: '<=', value: 0.02, min_duration: 1.0, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}  # s; 100 samples at 1 kHz, the detector hold time
+  # Idle depends on when the program starts and opened on when logging stops;
+  # the free-space reach can run at any pace. Grasping and pulling the door
+  # are timed.
+  relevance: {default: 1.0, idle: 0.0, reach: 0.0, opened: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s (weight 0, see feature_weights)
+  # Opening extent tolerance: a door whose handle ends 5 cm off the reference
+  # open pose (a third of the 13.5-15.7 cm handle path) is fully different.
+  ee_displacement: 0.05       # m
+  exit_x: 0.05                # m
+  exit_y: 0.05
+  exit_z: 0.05
+  max_tilt: 0.1745            # rad (10 deg), grasp orientation tolerance on the handle
+feature_weights:
+  mean_ee_speed: 0.0          # the pace of reaching/pulling is not a requirement (see timing)
+  mean_force: 0.0             # estimated-wrench bias, not contact (see header)
+  max_force: 0.0
+  mean_torque: 0.0
+  torque_energy: 0.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.05, goal_distance: 0.05}   # m/s, m, m (opening extent tolerance)

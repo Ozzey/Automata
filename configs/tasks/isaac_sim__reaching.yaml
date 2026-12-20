@@ -1,0 +1,45 @@
+# Isaac Sim Franka Panda reaching (Lula IK + joint PD, 120 Hz, EE frame, world
+# coords): reach -> at_goal -> hold, plus a 'departed' phase if the EE leaves
+# the goal after having come to rest there.
+#
+# The goal p_g is the final EE position of the scenario reference
+# (goal.source: reference_final). The controller starts moving at the first
+# sample, so the execution starts in 'reach' (no idle phase). No wrench is
+# recorded.
+initial_label: reach
+goal: {source: reference_final}
+template: [goal_reached, settled, left_goal]
+phase_events:
+  goal_reached: at_goal
+  settled: hold
+  left_goal: departed
+events:
+  motion: {speed_on: 0.01, min_duration: 0.1}   # m/s, s (package default threshold); only used for the tare window
+  predicates:
+    # Goal region: 2 cm around p_g, a reach-position tolerance well below the
+    # 0.40-0.47 m start-to-goal distance of the references. Held for 0.1 s
+    # (12 samples) so a pass through the region at speed is not an arrival.
+    goal_reached: {signal: goal_distance, op: '<=', value: 0.02, min_duration: 0.1, fill_gap_duration: 0.1, mode: every}
+    # At rest: below the 1 cm/s motion threshold for 0.3 s.
+    settled: {signal: ee_speed, op: '<=', value: 0.01, min_duration: 0.3, mode: every}
+    # Leaving the goal: the 2 cm radius plus 1 cm hysteresis.
+    left_goal: {signal: goal_distance, op: '>=', value: 0.03, min_duration: 0.1, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}   # s, 12 samples at 120 Hz
+  # The time to reach the goal region is the task requirement. The convergence
+  # inside the region (ends at the 1 cm/s rest crossing) and the hold (lasts
+  # until the fixed end of the log) are not.
+  relevance: {default: 1.0, at_goal: 0.0, hold: 0.0, departed: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05     # m/s, ~5% of the ~1 m/s peak reach speed of the references
+  ee_displacement: 0.02   # m, the goal tolerance
+  exit_x: 0.02            # m, the goal tolerance: a phase ending 2 cm from the reference's end pose is fully different
+  exit_y: 0.02
+  exit_z: 0.02
+  max_tilt: 0.1745        # rad, 10 deg of tool-axis tilt
+guard_signature:
+  # Evidence at each transition: EE planar speed, height change and distance to
+  # the goal; no wrench is recorded.
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.02, goal_distance: 0.02}

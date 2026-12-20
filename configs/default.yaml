@@ -1,0 +1,130 @@
+# Method constants (paper Sec. IV-V) and the default task specification.
+# Task-specific values live in configs/tasks/<task>.yaml and override
+# tasks.default. Every value is fixed before evaluation: nothing is estimated
+# from the reference-query pair or from additional executions.
+
+tasks_dir: tasks
+
+preprocessing:
+  smoothing_window: 5      # samples, moving average
+  min_dt: 1.0e-6           # s, duplicate time stamps are dropped
+
+features:
+  # phi(s), paper Eq. (9). Duration is excluded; only M3 scores it.
+  # Here "force" is the task's contact signal F (signals.contact).
+  state_feature_names:
+    - mean_ee_speed
+    - mean_force
+    - max_force
+    - ee_displacement
+    - object_displacement
+    - mean_torque
+    - torque_energy
+    - exit_x                 # tracked-frame position at the phase exit
+    - exit_y
+    - exit_z
+    - object_exit_x          # object position at the phase exit
+    - object_exit_y
+    - object_exit_z
+    - max_tilt               # largest tilt of the tracked frame from vertical in the phase
+  # psi(e), paper Eq. (12), measured at the event time.
+  transition_signature_names:
+    - force_norm
+    - moment_norm
+    - xy_speed
+    - z_displacement
+    - object_goal_distance
+    - goal_distance
+
+automaton:
+  clock_name: c
+
+metric:
+  epsilon: 1.0e-9
+  # sim_Sigma for the M1 correspondence cost, e.g. "contact|alignment": 0.5.
+  label_similarity: {}
+  # Weight vectors must be nonnegative and sum to 1, so every distance lies in
+  # [0, 1] and S_k = exp(-d_k) uses one threshold scale for all metrics.
+  state_weights:  {label: 0.3333333333333333, time: 0.3333333333333333, feature: 0.3333333333333334}   # alpha
+  global_weights: {state: 0.40, transition: 0.20, structure: 0.25, unmatched: 0.15}                    # lambda
+  transition:     {guard_weight: 0.75, reset_weight: 0.25}                                             # beta
+
+evaluation:
+  thresholds: [0.50, 0.60, 0.70, 0.80, 0.90]   # tau grid of the sensitivity tables
+  # Fixed decision threshold tau per metric (paper Eq. (5)):
+  # the grid value with the highest mean per-task accuracy on the development
+  # scenario, applied unchanged to every execution of every task.
+  tau: {M1: 0.90, M2: 0.80, M3: 0.70, M4: 0.70, M5: 0.70, M6: 0.90, M7: 0.80, M8: 0.70}
+  # Task specifications were written on this scenario only (and the references);
+  # tables also report the held-out scenarios separately.
+  development_scenario: s01
+
+tasks:
+  default:
+    initial_label: approach
+    signals:
+      contact: force          # F = external force (force_*) or tactile (tactile_*)
+      tare_until_motion: true # remove the rest offset of F and M measured before the first motion onset
+      tare_duration: 0.0      # s; fixed tare window, used only when tare_until_motion is false
+      tare_clip_negative: false
+    # Detected event -> label of the phase it starts. With `template`, phases
+    # follow that event order instead (first admissible event after the
+    # previous phase; a missing event ends the sequence).
+    phase_events:
+      contact_onset: contact
+      contact_release: release
+    template: []
+    events:                   # epsilon^det, physical units; never compared by a metric
+      contact:
+        force_on: 3.0         # N
+        hysteresis_ratio: 0.60
+        min_duration: 0.06    # s
+        fill_gap_duration: 0.08
+        max_height: null      # m; contact admissible only at or below this height
+      motion: {speed_on: 0.01, min_duration: 0.06}                 # m/s, s
+      manipulation: {min_displacement: 0.02}                       # m since contact
+      insertion: {min_depth: 0.015}                                # m below the contact height
+      alignment: {max_speed: 0.01, min_duration: 0.05}             # m/s while in contact, s
+      sliding: {min_xy_displacement: 0.025, min_xy_speed: 0.010}   # m, m/s
+      lift: {min_rise: 0.03, require_contact: true}                # m above the contact height
+    timing:                   # delta = max(delta_min, rho * d_hat); keys are phase labels
+      rho: {default: 0.20}
+      delta_min: {default: 0.05}                    # s
+      relevance: {default: 1.0, approach: 0.0}      # omega^t
+    # kappa^phi: physically meaningful tolerance per feature (units of the feature).
+    feature_scales:
+      mean_ee_speed: 0.05     # m/s
+      mean_force: 5.0         # N
+      max_force: 10.0         # N
+      ee_displacement: 0.05   # m
+      object_displacement: 0.05
+      mean_torque: 1.0        # N m
+      torque_energy: 5.0      # N^2 m^2 s
+      exit_x: 0.05            # m
+      exit_y: 0.05
+      exit_z: 0.05
+      object_exit_x: 0.05     # m
+      object_exit_y: 0.05
+      object_exit_z: 0.05
+      max_tilt: 0.1745        # rad (10 deg)
+    feature_weights:
+      mean_ee_speed: 1.0
+      mean_force: 1.0
+      max_force: 1.0
+      ee_displacement: 1.0
+      object_displacement: 1.0
+      mean_torque: 1.0
+      # J_M integrates over the phase, so it grows with duration, which only M3
+      # scores (paper: duration is excluded from Phi). Kept in Phi, weight 0.
+      torque_energy: 0.0
+      exit_x: 1.0
+      exit_y: 1.0
+      exit_z: 1.0
+      object_exit_x: 1.0
+      object_exit_y: 1.0
+      object_exit_z: 1.0
+      max_tilt: 1.0
+    guard_signature:          # R^G_i, kappa^G, w^G
+      relevant: [force_norm, moment_norm, xy_speed, z_displacement, object_goal_distance, goal_distance]
+      scales: {force_norm: 5.0, moment_norm: 1.0, xy_speed: 0.05, z_displacement: 0.01, object_goal_distance: 0.02, goal_distance: 0.05}
+      weights: {force_norm: 1.0, moment_norm: 1.0, xy_speed: 1.0, z_displacement: 1.0, object_goal_distance: 1.0, goal_distance: 1.0}

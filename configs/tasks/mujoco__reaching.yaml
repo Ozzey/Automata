@@ -1,0 +1,71 @@
+# MuJoCo KUKA 7-DoF reaching (joint_waypoint_pd, 1 kHz, EE frame, world coords):
+# idle -> reach -> at_goal -> hold, plus a 'departed' phase if the EE leaves the
+# goal after having come to rest there.
+#
+# The goal p_g is the final EE position of the scenario reference
+# (goal.source: reference_final).
+#
+# The logged wrench is the external EE wrench of a free-space reach (no
+# contact): it only reflects the arm configuration (constant ~11 N offset at
+# rest, a few N of variation), so no contact event is used and the force and
+# torque features get weight 0.
+initial_label: idle
+goal: {source: reference_final}
+template: [motion_start, goal_reached, settled, left_goal]
+phase_events:
+  motion_start: reach
+  goal_reached: at_goal
+  settled: hold
+  left_goal: departed
+events:
+  # 1 cm/s sustained for 0.1 s (100 samples at 1 kHz): the package default motion
+  # threshold.
+  motion: {speed_on: 0.01, min_duration: 0.1}
+  predicates:
+    # Goal region: 2 cm around p_g, a reach-position tolerance well below the
+    # 0.17-0.27 m reach length of the references. Held for 0.1 s so a pass
+    # through the region at speed is not an arrival; gaps < 0.1 s are bridged.
+    goal_reached: {signal: goal_distance, op: '<=', value: 0.02, min_duration: 0.1, fill_gap_duration: 0.1, mode: every}
+    # Held at the goal: within 1 cm of p_g (half the goal radius) for 0.5 s.
+    # A speed criterion cannot detect rest in these logs: the positions carry
+    # ~2 mm of noise per axis and sample at 1 kHz, so the differentiated speed
+    # of an arm at rest reads ~0.6 m/s (~3 cm/s even after a 0.1 s moving
+    # average). On the
+    # scenario-1 executions every success stays within 2 cm of p_g for the rest
+    # of the log (>= 1.7 s) after entering it, whereas the low-gain and
+    # hold-failure executions leave it after <= 0.9 s.
+    settled: {signal: goal_distance, op: '<=', value: 0.01, min_duration: 0.5, fill_gap_duration: 0.1, mode: every}
+    # Leaving the goal: 3 cm, i.e. the 2 cm goal radius plus 1 cm hysteresis so
+    # that jitter at the region boundary is not a departure.
+    left_goal: {signal: goal_distance, op: '>=', value: 0.03, min_duration: 0.1, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}   # s, 100 samples at 1 kHz
+  # The time to reach the goal region is the task requirement (the waypoint
+  # schedule). Idle time before the controller starts, the final convergence
+  # inside the 2 cm region (its end is the 1 cm/s rest crossing, which moves
+  # by ~0.1 s between identical reaches), and the hold (it lasts until the fixed
+  # end of the log) are not; coming to rest at all is checked structurally by
+  # the hold phase.
+  relevance: {default: 1.0, idle: 0.0, at_goal: 0.0, hold: 0.0, departed: 0.0}
+feature_scales:
+  mean_ee_speed: 0.02     # m/s, 2 cm/s: ~15% of the 0.12-0.20 m/s peak reach speed of the references
+  ee_displacement: 0.02   # m, the goal tolerance
+  exit_x: 0.02            # m, the goal tolerance: a phase that ends 2 cm from the reference's end pose is fully different
+  exit_y: 0.02
+  exit_z: 0.02
+  max_tilt: 0.1745        # rad, 10 deg of tool-axis tilt
+feature_weights:
+  # Noise-dominated at 1 kHz (see 'settled'): the mean EE speed of a phase
+  # measures the position noise, not the motion.
+  mean_ee_speed: 0.0
+  # Free-space reach: the wrench is gravity/configuration load, not a task requirement.
+  mean_force: 0.0
+  max_force: 0.0
+  mean_torque: 0.0
+  torque_energy: 0.0
+guard_signature:
+  # Evidence at each transition: EE planar speed, height change and distance to
+  # the goal; no contact transition exists in this task.
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.02, z_displacement: 0.02, goal_distance: 0.02}

@@ -1,0 +1,33 @@
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.4cm}c>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.3cm}rrr}
+\toprule
+\textbf{Platform} & \textbf{Task} & \textbf{Robot} & \textbf{Controller} & \textbf{Frame} & \textbf{Signals} & \textbf{Phases of the reference} & \textbf{Sc.} & \textbf{Succ.} & \textbf{Fail.} \\
+\midrule
+Real & bag picking & unitree g1 + dex3 & teleoperation gear sonic & ee & joints, hand & approach $\to$ grasp & 1 & 72 & 22 \\
+ & grasping & franka panda + allegro hand & ik joint pd & ee & orientation, joints, hand, tactile & home $\to$ reach $\to$ grasp $\to$ lift & 1 & 10 & 8 \\
+ & insertion & franka panda & ik joint pd & ee & orientation, force, torque, joints & idle $\to$ transfer $\to$ insert $\to$ seated & 3 & 30 & 30 \\
+ & microwave door & franka panda & ik joint pd & ee & orientation, force, torque, joints & idle $\to$ reach $\to$ grasp $\to$ opening $\to$ opened & 3 & 30 & 29 \\
+ & open drawer & franka panda & ik joint pd & ee & orientation, force, torque, joints & idle $\to$ reach $\to$ grasp $\to$ opening $\to$ opened & 3 & 30 & 30 \\
+ & reaching & franka panda & ik joint pd & ee & orientation, force, torque, joints & idle $\to$ reach $\to$ near goal $\to$ at goal & 3 & 30 & 30 \\
+ & stacking & franka panda & ik joint pd & ee & orientation, force, torque, joints & idle $\to$ transfer $\to$ place $\to$ stacked & 3 & 30 & 29 \\
+ & wiping & franka panda & ik joint pd & ee & orientation, force, torque, joints & idle $\to$ descend $\to$ wipe $\to$ retract $\to$ done & 3 & 30 & 29 \\
+\midrule
+Isaac Sim & amr navigation & amr diff drive & pose feedback diff drive & base & orientation, joints & idle $\to$ transit $\to$ midcourse $\to$ approach $\to$ arrive & 3 & 30 & 30 \\
+ & box transfer & unitree g1 & diff ik joint pd & base & orientation, object, joints & stand $\to$ grasp $\to$ carry $\to$ place & 3 & 30 & 29 \\
+ & drone reaching & quadrotor & cascaded pd & base & orientation & idle $\to$ depart $\to$ transit $\to$ hover at goal & 3 & 30 & 30 \\
+ & go2 stair climbing & unitree go2 & analytic leg ik joint pd & base & orientation, joints & walk $\to$ stair 1 $\to$ stair 2 $\to$ top & 3 & 30 & 30 \\
+ & husky pick place & husky + franka panda & wheel pose feedback+lula ik joint pd & ee & orientation, object, joints & idle $\to$ approach $\to$ carry $\to$ place $\to$ retreat & 3 & 30 & 30 \\
+ & insertion & franka panda & lula ik joint pd & ee & orientation, force, torque, joints & approach $\to$ insert $\to$ seated & 3 & 30 & 30 \\
+ & open drawer & franka panda & lula ik joint pd & ee & orientation, force, torque, joints & approach $\to$ grasp $\to$ pull $\to$ opened & 3 & 30 & 30 \\
+ & reaching & franka panda & lula ik joint pd & ee & orientation, joints & reach $\to$ at goal & 3 & 30 & 30 \\
+ & rov navigation & bluerov2 heavy & cascaded pid & base & orientation & transit $\to$ midcourse $\to$ approach $\to$ arrive & 3 & 30 & 30 \\
+ & stacking & franka panda & lula ik joint pd & ee & orientation, joints & approach $\to$ grasp $\to$ carry $\to$ above stack $\to$ place $\to$ retreat & 3 & 30 & 30 \\
+ & stair climb & unitree g1 & analytic leg ik joint pd & base & orientation, joints & lower third $\to$ middle third $\to$ upper third $\to$ top & 3 & 30 & 30 \\
+\midrule
+MuJoCo & box transfer & unitree g1 & whole body impedance & base & orientation, object, joints & stand $\to$ grasp $\to$ carry $\to$ place & 3 & 30 & 21 \\
+ & go2 stair climbing & unitree go2 & quadruped impedance & base & orientation, joints & walk $\to$ stair 1 $\to$ stair 2 $\to$ stair 3 $\to$ top & 3 & 30 & 26 \\
+ & insertion & kuka & cartesian force impedance & ee & orientation, force, torque, joints & approach $\to$ insert $\to$ seated & 3 & 30 & 30 \\
+ & reaching & kuka & joint waypoint pd & ee & orientation, force, torque, joints & reach $\to$ at goal $\to$ hold & 3 & 30 & 27 \\
+ & stacking & kuka & joint waypoint pd & ee & orientation, force, torque, joints & approach $\to$ grasp $\to$ carry $\to$ place $\to$ release $\to$ retreat & 3 & 30 & 30 \\
+ & stair climb & unitree g1 & whole body impedance & base & orientation, joints & walk $\to$ stair 1 $\to$ stair 2 $\to$ top & 3 & 30 & 29 \\
+\bottomrule
+\end{tabular}

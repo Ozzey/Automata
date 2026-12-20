@@ -1,0 +1,6 @@
+# S_k between the real references of open drawer (real/open_drawer) and microwave door (real/open_left_cabinet) per scenario, compared as built (different tasks, each reference with its own task specification).
+# max_abs_diff_same_task_rule: largest |difference| to the same-task rule (each reference rebuilt with the other's specification, both directions averaged); 0 means the two rules give the same values.
+scenario,reference_a,reference_b,S_M1,S_M2,S_M3,S_M4,S_M5,S_M6,S_M7,max_abs_diff_same_task_rule
+s01,real__open_drawer__s01__t004,real__open_left_cabinet__s01__t004,1.000000,0.999539,0.993826,0.995960,0.976561,1.000000,0.993848,0.000000
+s02,real__open_drawer__s02__t004,real__open_left_cabinet__s02__t004,1.000000,0.407490,0.367879,0.513965,0.649828,1.000000,0.651819,0.000000
+s03,real__open_drawer__s03__t004,real__open_left_cabinet__s03__t004,1.000000,0.690684,0.367879,0.438245,0.759847,1.000000,0.706380,0.000000

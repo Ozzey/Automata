@@ -1,0 +1,46 @@
+platform,task,robot,controller,frame,signals,phases,scenarios,success,failure
+Real,bag picking,unitree g1 + dex3,teleoperation gear sonic,ee,"joints, hand",approach $\to$ grasp,1,72,22
+Real,grasping,franka panda + allegro hand,ik joint pd,ee,"orientation, joints, hand, tactile",home $\to$ reach $\to$ grasp $\to$ lift,1,10,8
+Real,insertion,franka panda,ik joint pd,ee,"orientation, force, torque, joints",idle $\to$ transfer $\to$ insert $\to$ seated,3,30,30
+Real,microwave door,franka panda,ik joint pd,ee,"orientation, force, torque, joints",idle $\to$ reach $\to$ grasp $\to$ opening $\to$ opened,3,30,29
+Real,open drawer,franka panda,ik joint pd,ee,"orientation, force, torque, joints",idle $\to$ reach $\to$ grasp $\to$ opening $\to$ opened,3,30,30
+Real,reaching,franka panda,ik joint pd,ee,"orientation, force, torque, joints",idle $\to$ reach $\to$ near goal $\to$ at goal,3,30,30
+Real,stacking,franka panda,ik joint pd,ee,"orientation, force, torque, joints",idle $\to$ transfer $\to$ place $\to$ stacked,3,30,29
+Real,wiping,franka panda,ik joint pd,ee,"orientation, force, torque, joints",idle $\to$ descend $\to$ wipe $\to$ retract $\to$ done,3,30,29
+Isaac Sim,amr navigation,amr diff drive,pose feedback diff drive,base,"orientation, joints",idle $\to$ transit $\to$ midcourse $\to$ approach $\to$ arrive,3,30,30
+Isaac Sim,box transfer,unitree g1,diff ik joint pd,base,"orientation, object, joints",stand $\to$ grasp $\to$ carry $\to$ place,3,30,29
+Isaac Sim,drone reaching,quadrotor,cascaded pd,base,orientation,idle $\to$ depart $\to$ transit $\to$ hover at goal,3,30,30
+Isaac Sim,go2 stair climbing,unitree go2,analytic leg ik joint pd,base,"orientation, joints",walk $\to$ stair 1 $\to$ stair 2 $\to$ top,3,30,30
+Isaac Sim,husky pick place,husky + franka panda,wheel pose feedback+lula ik joint pd,ee,"orientation, object, joints",idle $\to$ approach $\to$ carry $\to$ place $\to$ retreat,3,30,30
+Isaac Sim,insertion,franka panda,lula ik joint pd,ee,"orientation, force, torque, joints",approach $\to$ insert $\to$ seated,3,30,30
+Isaac Sim,open drawer,franka panda,lula ik joint pd,ee,"orientation, force, torque, joints",approach $\to$ grasp $\to$ pull $\to$ opened,3,30,30
+Isaac Sim,reaching,franka panda,lula ik joint pd,ee,"orientation, joints",reach $\to$ at goal,3,30,30
+Isaac Sim,rov navigation,bluerov2 heavy,cascaded pid,base,orientation,transit $\to$ midcourse $\to$ approach $\to$ arrive,3,30,30
+Isaac Sim,stacking,franka panda,lula ik joint pd,ee,"orientation, joints",approach $\to$ grasp $\to$ carry $\to$ above stack $\to$ place $\to$ retreat,3,30,30
+Isaac Sim,stair climb,unitree g1,analytic leg ik joint pd,base,"orientation, joints",lower third $\to$ middle third $\to$ upper third $\to$ top,3,30,30
+Isaac Lab,department stair climbing,unitree go2,ppo,base,"orientation, joints",lower third $\to$ middle third $\to$ upper third $\to$ top,3,30,30
+Isaac Lab,drone disturbance,quadrotor,rl policy,base,orientation,idle $\to$ depart $\to$ transit $\to$ hover at goal,3,30,29
+Isaac Lab,drone landing ppo,quadrotor,ppo,base,orientation,descend $\to$ final approach $\to$ arrive,3,30,30
+Isaac Lab,drone landing td3,quadrotor,td3,base,orientation,descend $\to$ final approach $\to$ arrive,3,30,30
+Isaac Lab,drone reaching,quadrotor,rl policy,base,orientation,idle $\to$ depart $\to$ transit $\to$ hover at goal,3,30,30
+Isaac Lab,g1 terrain locomotion,unitree g1,rl policy,base,"orientation, joints",first third $\to$ middle third $\to$ last third $\to$ arrive,3,30,30
+Isaac Lab,go2 stair climbing,unitree go2,ppo,base,"orientation, joints",lower third $\to$ middle third $\to$ upper third $\to$ top,3,30,30
+Isaac Lab,husky franka mars,husky + franka panda,rl policy+ik,ee,"orientation, object, joints",idle $\to$ approach $\to$ carry $\to$ place $\to$ retreat,3,30,30
+Isaac Lab,husky pick place,husky + franka panda,rl policy+ik,ee,"orientation, object, joints",idle $\to$ approach $\to$ carry $\to$ place $\to$ retreat,3,30,29
+Isaac Lab,open drawer,franka panda,rl policy+lula ik,ee,"orientation, force, torque, joints",approach $\to$ grasp $\to$ pull $\to$ opened,3,30,30
+Isaac Lab,reaching,franka panda,rl policy+lula ik,ee,"orientation, joints",reach $\to$ at goal,3,30,30
+Isaac Lab,rov navigation td3,bluerov2 heavy,td3,base,orientation,transit $\to$ midcourse $\to$ approach $\to$ arrive,3,30,30
+Isaac Lab,stair climb,unitree g1,rl policy,base,"orientation, joints",walk $\to$ stair 1 $\to$ stair 2 $\to$ top,3,30,30
+MuJoCo,box transfer,unitree g1,whole body impedance,base,"orientation, object, joints",stand $\to$ grasp $\to$ carry $\to$ place,3,30,21
+MuJoCo,go2 stair climbing,unitree go2,quadruped impedance,base,"orientation, joints",walk $\to$ stair 1 $\to$ stair 2 $\to$ stair 3 $\to$ top,3,30,26
+MuJoCo,insertion,kuka,cartesian force impedance,ee,"orientation, force, torque, joints",approach $\to$ insert $\to$ seated,3,30,30
+MuJoCo,reaching,kuka,joint waypoint pd,ee,"orientation, force, torque, joints",reach $\to$ at goal $\to$ hold,3,30,27
+MuJoCo,stacking,kuka,joint waypoint pd,ee,"orientation, force, torque, joints",approach $\to$ grasp $\to$ carry $\to$ place $\to$ release $\to$ retreat,3,30,30
+MuJoCo,stair climb,unitree g1,whole body impedance,base,"orientation, joints",walk $\to$ stair 1 $\to$ stair 2 $\to$ top,3,30,29
+Gym-PyBullet-Drones,drone landing ppo,crazyflie cf2x,ppo+dsl pid,base,orientation,hover $\to$ descend $\to$ final approach $\to$ arrive $\to$ touchdown,3,30,30
+Gym-PyBullet-Drones,drone landing td3,crazyflie cf2x,td3+dsl pid,base,orientation,hover $\to$ descend $\to$ final approach $\to$ arrive $\to$ touchdown,3,30,30
+Gym-PyBullet-Drones,drone pid,crazyflie cf2x,dsl pid,base,orientation,hover $\to$ transit $\to$ final approach $\to$ arrive,3,30,30
+Gym-PyBullet-Drones,drone rl,crazyflie cf2x,ppo+dsl pid,base,orientation,hover $\to$ transit $\to$ final approach $\to$ arrive,3,30,30
+PyFlyt,pyflyt fixedwing rl,pyflyt fixedwing,ppo,base,orientation,depart $\to$ transit $\to$ arrive,3,30,30
+PyFlyt,pyflyt quadx rl,pyflyt quadx,ppo,base,orientation,depart $\to$ transit $\to$ arrive,3,30,30
+Unity,drone racing,quadrotor,ppo,base,orientation,idle $\to$ depart $\to$ transit $\to$ finish,3,30,30

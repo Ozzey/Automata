@@ -1,0 +1,5 @@
+condition,metric,metric_right_judge_wrong,judge_right_metric_wrong,p_exact_mcnemar
+zero_shot,M7,43,3,4.6219383875722997e-10
+zero_shot,M1,43,3,4.6219383875722997e-10
+reference,M7,26,3,1.5236437320709229e-05
+reference,M1,26,3,1.5236437320709229e-05

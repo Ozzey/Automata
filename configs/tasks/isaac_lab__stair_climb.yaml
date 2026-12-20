@@ -1,0 +1,75 @@
+# Isaac Lab Unitree G1 stair climb (RL locomotion policy, 200 Hz).
+# Tracked frame = pelvis (base) in the world frame, with orientation (tilt).
+# No contact wrench, torque or object signal is recorded (masked).
+# Phases: walk (to the first stair) -> stair_1 -> stair_2 -> top, plus a fall
+# phase whenever the torso tips over. No template: every event starts a phase
+# in time order.
+# Geometry from the three scenario references: three stairs; the pelvis ends
+# 0.196-0.224 m above its start, i.e. a step height h of 0.065-0.075 m
+# (h = 0.07 m used below). While walking the pelvis sits up to 0.02 m below its
+# start height. The reference torso tilt peaks at 0.09-0.12 rad.
+# Gait (measured on the references): the pelvis sways laterally with a period
+# of 1.75-2.0 s (one stride = gait cycle; FFT of the high-passed pos_y and
+# spacing of sway peaks) and bobs vertically every 0.75-1.05 s (one step). The
+# 0.25 s used below is about a quarter of one step (about 1/8 of the gait
+# cycle). The level thresholds (h/2, 1.5h) lie above the pelvis bob (about
+# 0.03 m peak to peak), so the hold only has to reject sub-step transients
+# (foot impacts, sample noise) and still confirm a level within the first step taken on it.
+initial_label: walk
+goal:
+  source: reference_final     # top landing = the reference's final pelvis position
+phase_events:
+  stair_1: stair_1
+  stair_2: stair_2
+  top: top
+  fall: fall
+template: []
+events:
+  predicates:
+    stair_1:                  # pelvis half a step (h/2 = 0.035 m) above its start height
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.035
+      min_duration: 0.25      # s, about a quarter of one measured step (0.75-1.05 s), see header
+      mode: first
+    stair_2:                  # 1.5 h = 0.105 m: on the second stair
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.105
+      min_duration: 0.25
+      mode: first
+    top:                      # pelvis within 0.10 m of the reference's final pose (top landing);
+      signal: goal_distance   # 0.10 m < a tread (~0.3 m) and < 1.5 h
+      op: '<='
+      value: 0.10
+      min_duration: 0.25
+      mode: first
+    fall:                     # torso tipped > 0.35 rad (20 deg), ~3x the reference's peak gait tilt
+      signal: tilt
+      op: '>='
+      value: 0.35
+      min_duration: 0.05
+      mode: first
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.25}  # s, about a quarter of one measured step (0.75-1.05 s; stride 1.75-2.0 s): a boundary is located within the step that crosses it
+  # Walking to the stairs and each stair are timed task phases; the time spent
+  # standing on top only depends on when the log stops.
+  relevance: {default: 1.0, top: 0.0, fall: 0.0}
+feature_scales:
+  mean_ee_speed: 0.12         # m/s, the reference's mean pelvis speed (0.116-0.129 m/s)
+  ee_displacement: 0.15       # m, about half a tread
+  exit_x: 0.15                # m, half a tread
+  exit_y: 0.15                # m
+  exit_z: 0.07                # m, one step height h
+  max_tilt: 0.35              # rad, the fall threshold
+feature_weights:
+  mean_ee_speed: 1.0
+  ee_displacement: 1.0
+  exit_x: 1.0
+  exit_y: 1.0
+  exit_z: 1.0
+  max_tilt: 1.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.12, z_displacement: 0.07, goal_distance: 0.15}   # mean speed, h, half a tread

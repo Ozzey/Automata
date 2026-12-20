@@ -1,0 +1,14 @@
+\begin{tabular}{llp{5.2cm}p{4.2cm}p{2.6cm}c}
+\toprule
+\textbf{Metric} & \textbf{Name} & \textbf{Compares} & \textbf{Inputs} & \textbf{Not applicable when} & $\boldsymbol{\tau}$ \\
+\midrule
+$M_1$ & State correspondence & order-preserving alignment of the phase sequences & phase labels & -- & 0.90 \\
+$M_2$ & Symbolic label & active phase labels over the normalized task time & phase labels, durations & -- & 0.80 \\
+$M_3$ & Timing & clock bands of matched phases, weighted by timing relevance & phase durations, $\rho$, $\delta_{\min}$, $\omega^t$ & reference has no timed phase & 0.70 \\
+$M_4$ & Physical feature & phase features $\Phi(s)$ against fixed tolerances; unmatched phases count 1 & speed, force, moment, displacement, exit pose, tilt, $\kappa^{\phi}$ & -- & 0.70 \\
+$M_5$ & Transition and guard & event types and measured signatures $\psi(e)$ of matched transitions & event labels, $\psi(e)$, $\kappa^{G}$ & no transition in either automaton & 0.70 \\
+$M_6$ & Structural & edit distance of the phase sequences & phase labels & -- & 0.90 \\
+$M_7$ & Composite & $\lambda$-weighted $D_S$, $d_5$, $d_6$, $d_U$ over the applicable terms & all of the above, fixed $\alpha$, $\lambda$ & -- & 0.80 \\
+$M_8$ & Composite, learned weights & as $M_7$ with $\lambda$ fit by cross-validation & all of the above, labeled executions & -- & 0.70 \\
+\bottomrule
+\end{tabular}

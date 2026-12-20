@@ -1,0 +1,78 @@
+# MuJoCo KUKA 7-DoF peg insertion (cartesian force/impedance control, 1 kHz,
+# EE frame, world coords, external EE wrench with a constant ~12 N rest
+# offset that the tare removes): approach -> insert -> seated, plus an
+# 'overload' phase while the peg is pressed with an excessive force (and an
+# 'unload' phase when that force is relieved).
+#
+# The references lift the peg, move above the socket, descend to the socket
+# mouth (they pause at EE z ~0.506 m), slide the peg 4.1 cm down without a
+# lasting contact force and bottom out at EE z = 0.465 m, with a ~15 ms
+# impact spike (~30 N) and then a steady ~8-10 N seating force (the unloaded
+# arm reads <= ~5.5 N after the tare).
+# The seated pose is the scenario reference's final EE pose (goal.source:
+# reference_final).
+#   insert   the peg is inside the socket stroke: EE within 3 cm of the seated
+#            pose, i.e. >= 1 cm past the socket mouth (4.1 cm above the seat),
+#   seated   the peg rests at the socket bottom: EE within 5 mm of the
+#            references' seated height for at least 0.2 s,
+#   overload the peg is pushed with a sustained force well above the seating
+#            force (the package's contact detector, always active, is used as
+#            this overload detector), 'unload' when that force is relieved.
+# No template: the phases follow the observed events in time order, so the
+# overload phase can be appended to the sequence wherever it occurs.
+initial_label: approach
+goal: {source: reference_final}
+signals:
+  # The arm moves from the first sample, so the rest window before the first
+  # motion onset (tare_until_motion) is empty and the ~13 N rest offset would
+  # stay in F. Tare instead on the first 0.25 s, before any contact (levels
+  # measured on the scenario-1 executions after this tare: <= 5.5 N unloaded,
+  # 7.5-8.2 N seated).
+  tare_until_motion: false
+  tare_duration: 0.25
+phase_events:
+  in_stroke: insert
+  at_depth: seated
+  contact_onset: overload
+  contact_release: unload
+events:
+  # 1 cm/s for 0.1 s (100 samples at 1 kHz): the package default motion
+  # threshold; it also ends the tare window.
+  motion: {speed_on: 0.01, min_duration: 0.1}
+  contact:
+    # Overload: |F| >= 20 N, twice the 8-10 N steady seating force of the
+    # references, held for 0.1 s (much longer than the ~15 ms seating impact).
+    force_on: 20.0
+    hysteresis_ratio: 0.5     # relieved below 10 N, back to the steady seating force
+    min_duration: 0.1         # s
+    fill_gap_duration: 0.1    # s
+    max_height: null
+  predicates:
+    # In the stroke: within 3 cm of the seated pose (>= ~1 cm past the socket
+    # mouth, which is 4.1 cm above the seat in the references).
+    in_stroke: {signal: goal_distance, op: '<=', value: 0.03, min_duration: 0.1, mode: first}
+    # Seated: EE at or below 0.47 m, i.e. within 5 mm of the 0.465 m seated
+    # height of all three references, held for 0.2 s (the references stay
+    # seated for ~2.9 s until the log ends).
+    at_depth: {signal: z, op: '<=', value: 0.47, min_duration: 0.2, mode: first}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}   # s, 100 samples at 1 kHz
+  # The insertion stroke is the timed part of the task. The approach (lift,
+  # transfer and descent in free space) and the time spent seated (until the
+  # fixed end of the log) are not task requirements; overload/unload have no
+  # reference counterpart.
+  relevance: {default: 1.0, approach: 0.0, seated: 0.0, overload: 0.0, unload: 0.0}
+feature_scales:
+  mean_ee_speed: 0.02     # m/s, ~half of the ~4-6 cm/s insertion speed
+  ee_displacement: 0.01   # m, 1 cm of the 4.1 cm stroke
+  exit_x: 0.02            # m, 2 cm laterally: no longer the same socket
+  exit_y: 0.02
+  exit_z: 0.01            # m, 1 cm of insertion depth
+  mean_force: 5.0         # N, about half of the steady seating force
+  max_force: 10.0         # N, about the steady seating force
+  mean_torque: 0.1        # N m, ~40% of the ~0.25 N m wrist moment while seated
+  max_tilt: 0.1745        # rad, 10 deg of peg tilt
+guard_signature:
+  relevant: [force_norm, moment_norm, xy_speed, z_displacement, goal_distance]
+  scales: {force_norm: 5.0, moment_norm: 0.1, xy_speed: 0.02, z_displacement: 0.01, goal_distance: 0.01}

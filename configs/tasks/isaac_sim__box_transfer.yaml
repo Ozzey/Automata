@@ -1,0 +1,68 @@
+# Isaac Sim Unitree G1 two-handed box transfer on a table (diff-IK joint PD):
+# stand -> grasp -> carry -> place (ordered template, a missing event ends the
+# sequence). The tracked frame is the pelvis (base, world frame), which stays in
+# place; the box position is recorded. No force or tactile signal (masked).
+# The goal p_g is the reference's final box position (goal.source:
+# reference_final_object), i.e. where the scenario reference put the box down.
+# Constants come from the task geometry and the scenario references: the
+# references lift the box 0.11-0.15 m above its start height, set it down
+# 7.4-8.9 cm from its start, and the box rests at its start height afterwards.
+initial_label: stand               # robot standing, arms reaching for the box; box untouched
+goal:
+  source: reference_final_object
+template: [grasp, lift, place]
+phase_events:
+  grasp: grasp                     # hands squeeze the box: it starts to move
+  lift: carry                      # box lifted clear of the table and moved toward the destination
+  place: place                     # box resting on the table at the destination
+events:
+  predicates:
+    grasp:
+      # Box moved 1 cm from its rest position for 0.2 s: the hands hold and
+      # shift it (a box at rest does not move in the simulator).
+      signal: object_disp_from_start
+      op: '>='
+      value: 0.01
+      min_duration: 0.2
+      mode: first
+    lift:
+      # Box raised 5 cm above its rest height (about half the 0.11-0.15 m lift
+      # of the references): clear of the table, carried, not slid.
+      signal: object_rise
+      op: '>='
+      value: 0.05
+      min_duration: 0.2
+      mode: every
+    place:
+      # Box centre within 4 cm of the destination for 1 s. 4 cm is half the
+      # reference transfer distance (7.4-8.9 cm), so the start position lies
+      # outside the destination tolerance; 1 s: a placed box rests there.
+      signal: object_goal_distance
+      op: '<='
+      value: 0.04
+      min_duration: 1.0
+      mode: every
+timing:
+  rho: {default: 0.20}        # 20 % of the reference phase duration
+  # 0.25 s (30 samples at 120 Hz): above the sample-level jitter of event times,
+  # below the shortest reference phase.
+  delta_min: {default: 0.25}
+  # Squeeze, lift-and-carry durations are fixed by the transfer motion. The wait
+  # before the reach is start-up, and the place phase ends with the recording.
+  relevance: {default: 1.0, stand: 0.0, place: 0.0}
+feature_scales:
+  mean_ee_speed: 0.02         # m/s, pelvis speed: a standing humanoid sways < 1 cm/s
+  ee_displacement: 0.03       # m, pelvis drift per phase (a visible stance change)
+  exit_x: 0.03                # m, pelvis position at phase exit (stance change)
+  exit_y: 0.03
+  exit_z: 0.03
+  max_tilt: 0.0873            # rad (5 deg) pelvis tilt: a visible lean (references stand < 5 deg)
+  object_displacement: 0.04   # m, box displacement per phase: the place tolerance
+  object_exit_x: 0.04         # m, box position at phase exit: the place tolerance
+  object_exit_y: 0.04
+  object_exit_z: 0.04
+guard_signature:
+  # Evidence at each event: box distance to the destination, pelvis height
+  # change and pelvis horizontal speed (balance while handling the box).
+  relevant: [object_goal_distance, z_displacement, xy_speed]
+  scales: {object_goal_distance: 0.04, z_displacement: 0.03, xy_speed: 0.02}

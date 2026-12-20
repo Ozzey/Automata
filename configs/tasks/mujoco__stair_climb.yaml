@@ -1,0 +1,71 @@
+# MuJoCo Unitree G1 stair climb (whole-body impedance controller, 500 Hz).
+# Tracked frame = pelvis (base) in the world frame, with orientation (tilt).
+# No contact wrench, torque or object signal is recorded (masked).
+#
+# Phases: walk (to the first stair) -> stair_1 -> stair_2 -> top, and a fall
+# phase whenever the torso tips over. No template: phases follow the observed
+# events in time order, and a stair that is never reached is missing.
+#
+# Geometry from the three scenario references: three stairs; the pelvis rises
+# 0.203-0.233 m in total, i.e. a step height h of 0.068-0.078 m (h = 0.07 m
+# used below). Between stairs the pelvis dips by <= 0.03 m (knee flexion),
+# which stays above the half-step thresholds. The reference torso tilt never
+# exceeds 0.045 rad.
+initial_label: walk
+goal:
+  source: reference_final     # top landing = the reference's final pelvis position
+phase_events:
+  stair_1: stair_1
+  stair_2: stair_2
+  top: top
+  fall: fall
+template: []
+events:
+  predicates:
+    stair_1:                  # pelvis half a step (h/2 = 0.035 m) above its start height
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.035
+      min_duration: 0.5       # s, the pelvis holds the step (a stance, not a bounce)
+      mode: first
+    stair_2:                  # 1.5 h = 0.105 m: on the second stair
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.105
+      min_duration: 0.5
+      mode: first
+    top:                      # pelvis within 0.10 m of the reference's final pose (top landing);
+      signal: goal_distance   # 0.10 m < a tread (~0.35 m) and < 1.5 h, so a pelvis one stair lower
+      op: '<='                # or a stair short never qualifies
+      value: 0.10
+      min_duration: 0.5
+      mode: first
+    fall:                     # torso tipped > 0.35 rad (20 deg), ~8x the reference's peak gait tilt:
+      signal: tilt            # outside the balance range of the controller
+      op: '>='
+      value: 0.35
+      min_duration: 0.05
+      mode: first
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.5}   # s, about half a G1 step cycle in the reference
+  # Walking to the stairs and each stair are timed task phases; the time spent
+  # standing on top only depends on when the log stops.
+  relevance: {default: 1.0, top: 0.0, fall: 0.0}
+feature_scales:
+  mean_ee_speed: 0.10         # m/s, the reference's mean pelvis speed (0.097-0.099 m/s)
+  ee_displacement: 0.15       # m, about half a tread
+  exit_x: 0.15                # m, half a tread: a phase that ends a half tread away ends elsewhere
+  exit_y: 0.15                # m
+  exit_z: 0.07                # m, one step height h
+  max_tilt: 0.35              # rad, the fall threshold
+feature_weights:
+  mean_ee_speed: 1.0
+  ee_displacement: 1.0
+  exit_x: 1.0
+  exit_y: 1.0
+  exit_z: 1.0
+  max_tilt: 1.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.10, z_displacement: 0.07, goal_distance: 0.15}   # mean speed, h, half a tread

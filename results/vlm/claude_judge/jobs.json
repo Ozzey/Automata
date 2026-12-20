@@ -1,0 +1,2235 @@
+[
+ {
+  "clip": "c758",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c646",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c214",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c330",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c379",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c510",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c605",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c020",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c233",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c396",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c006",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c664",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c882",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c554",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c600",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c834",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c960",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c634",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c709",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c075",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c468",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c384",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c897",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c029",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c459",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c890",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c699",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c164",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c987",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c560",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c482",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c722",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c245",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c855",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c860",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c832",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c877",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c118",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c796",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c292",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c705",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c298",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c217",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c113",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c788",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c698",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c327",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c563",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c515",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c509",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c841",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c538",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c799",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c505",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c394",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c544",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c462",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c320",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c185",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c757",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c426",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c765",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c216",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c157",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c618",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c225",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c695",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c037",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c919",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c545",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c323",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c739",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c504",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c529",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c012",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c833",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c523",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c359",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c946",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c390",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c447",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c198",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c252",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c847",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c675",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c869",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c826",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c532",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c808",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c797",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c925",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c539",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c766",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c470",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c546",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c227",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c564",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c317",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c783",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c679",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c961",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c931",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c652",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c040",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c107",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c519",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c110",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c351",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c444",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c143",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c760",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c737",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c549",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c005",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c914",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c794",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c264",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c627",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c380",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c064",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c170",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c081",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c859",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c719",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c376",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c318",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c643",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c423",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c246",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c780",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c456",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c228",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c169",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c104",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c299",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c700",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c820",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c870",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c226",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c998",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c389",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c093",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c706",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c609",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c604",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c541",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c127",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c740",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c626",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c553",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c395",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c822",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c096",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c576",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c965",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c570",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c632",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c592",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c259",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c785",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c109",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c899",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c417",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c751",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c206",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c610",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c319",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c621",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c973",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c665",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c241",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c310",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c672",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c986",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c208",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c764",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c322",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c741",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c738",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c478",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c569",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c912",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c032",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c648",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c088",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c716",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c879",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c001",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c629",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c309",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c019",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c498",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c176",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c122",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c404",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c297",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c701",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c313",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c168",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c010",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c139",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c270",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c886",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c062",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c279",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c561",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c975",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c476",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c269",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c483",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c149",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c724",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c098",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c793",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c406",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c280",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c807",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c804",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c779",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c428",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c068",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c803",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c026",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c865",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c204",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c366",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c199",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c268",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c707",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c471",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c357",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c759",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c200",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c582",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c236",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c009",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c989",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c325",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c326",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c329",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c992",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c194",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c201",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c787",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c197",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c347",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c262",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c463",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c159",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c612",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c663",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c209",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c074",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c491",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c175",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c367",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c450",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c872",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c677",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c095",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c926",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c667",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c346",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c967",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c410",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c918",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c567",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c583",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c069",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c835",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c903",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c836",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c597",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c771",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c917",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c827",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c061",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c950",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c007",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c154",
+  "task": "A Franka Panda arm (Isaac Sim) grasps a cube, carries it above a stack, places it on top of the stack, releases it and retreats to a pose right above the stack.",
+  "success_criterion": "At the end the cube rests on top of the stack and the gripper has released it and moved up above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r11"
+ },
+ {
+  "clip": "c028",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c188",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c257",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c324",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c653",
+  "task": "A Unitree G1 humanoid (Isaac Sim) standing at a table grasps a box with both hands, lifts it about 12 cm, carries it a short distance (about 8 cm) and sets it down on the table.",
+  "success_criterion": "The box is lifted clear of the table and set down on the table at its destination, resting there at the end, while the robot keeps standing.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r04"
+ },
+ {
+  "clip": "c296",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c990",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c800",
+  "task": "A fixed-wing aircraft (PyFlyt) in level flight at about 20 m/s, 9-12 m above the ground, flies straight or in one banked turn towards a waypoint; the clip ends at its closest approach.",
+  "success_criterion": "The aircraft reaches the waypoint (passes within about 0.5 m of it) in controlled, level flight.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r15"
+ },
+ {
+  "clip": "c354",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c177",
+  "task": "A Unitree Go2 quadruped (Isaac Sim) stands up, walks to a staircase with three low steps (about 5 cm each) and climbs it slowly, step by step.",
+  "success_criterion": "The robot reaches the top of the third step and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r06"
+ },
+ {
+  "clip": "c027",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c516",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c180",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c830",
+  "task": "A KUKA 7-DoF arm (MuJoCo) grasps a cube, lifts and carries it to a stack, places it on top, releases it and retreats to a pose above the stack.",
+  "success_criterion": "At the end the cube rests stably on top of the stack, released by the gripper, with the arm above it.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r14"
+ },
+ {
+  "clip": "c017",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c153",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c381",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c588",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c772",
+  "task": "A Husky wheeled base carrying a Franka Panda arm (Isaac Sim) drives to a pick table, grasps an object, lifts it, drives about 1.7 m to a destination table, puts the object down there, opens the gripper and withdraws the arm.",
+  "success_criterion": "At the end the object rests on the destination table at the goal position, released by the gripper, with the arm withdrawn.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r07"
+ },
+ {
+  "clip": "c943",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c678",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c057",
+  "task": "A KUKA 7-DoF arm (MuJoCo) moves its end effector from rest through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and holds still there until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r13"
+ },
+ {
+  "clip": "c058",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c867",
+  "task": "A KUKA 7-DoF arm (MuJoCo) holding a peg lifts it, moves above a socket, descends to the socket mouth and slides the peg about 4 cm down into the socket.",
+  "success_criterion": "The peg ends fully seated at the bottom of the socket, aligned with it, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r12"
+ },
+ {
+  "clip": "c254",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c181",
+  "task": "A small Crazyflie quadrotor (gym-pybullet-drones) starts in a hover, glides down towards a landing point on the ground and touches down.",
+  "success_criterion": "The drone touches down at the landing point (within about 15 cm) and rests on the ground, upright.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r00"
+ },
+ {
+  "clip": "c477",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c666",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ },
+ {
+  "clip": "c048",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c631",
+  "task": "A Unitree G1 humanoid with a learned locomotion policy (Isaac Lab) walks to a staircase with three steps (about 7 cm each) and climbs it.",
+  "success_criterion": "The robot reaches the top of the stairs and stands upright there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r02"
+ },
+ {
+  "clip": "c348",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c840",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c000",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c073",
+  "task": "A quadrotor (Isaac Sim) starts hovering 0.5 m above the floor, climbs to the goal altitude, flies horizontally to a goal point and settles there.",
+  "success_criterion": "The drone reaches the goal point and hovers there, stable, until the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r05"
+ },
+ {
+  "clip": "c231",
+  "task": "A Franka Panda arm (Isaac Sim) moves its end effector through free space to a goal position.",
+  "success_criterion": "The end effector reaches the goal position and comes to rest there at the end.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r10"
+ },
+ {
+  "clip": "c488",
+  "task": "A differential-drive mobile robot (AMR, Isaac Sim) drives across the floor from its start to a goal location about 3 m away, slowing down as it approaches.",
+  "success_criterion": "The robot arrives at the goal location (within a few centimetres) and stops there.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r03"
+ },
+ {
+  "clip": "c255",
+  "task": "A Franka Panda arm controlled by a learned policy (Isaac Lab) moves to a drawer handle, closes the gripper on it and pulls the drawer straight out by about 16-17 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 16-17 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r01"
+ },
+ {
+  "clip": "c958",
+  "task": "A Franka Panda arm (Isaac Sim) moves above a drawer handle, descends to it, closes the gripper on the handle and pulls the drawer straight out by about 18 cm.",
+  "success_criterion": "At the end the drawer is pulled open by about 18 cm, with the gripper holding its handle.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r09"
+ },
+ {
+  "clip": "c792",
+  "task": "A Franka Panda arm (Isaac Sim) holding a peg moves it above a socket, stops at a pre-insertion pose and pushes the peg straight down into the socket.",
+  "success_criterion": "The peg ends fully inserted, bottomed out in the socket hole, at the end of the video.",
+  "note": "A black rectangle in the top-left corner of every frame hides an on-screen text panel; ignore it.",
+  "reference_sheet": "r08"
+ }
+]

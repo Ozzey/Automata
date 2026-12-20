@@ -1,0 +1,242 @@
+[
+  {
+    "platform": "real",
+    "held_out": "g1_trash_pick/s01",
+    "n_train": 375,
+    "weights": {
+      "state": 0.7308083870884657,
+      "transition": 0.26919161291153393,
+      "structure": 0.0,
+      "unmatched": 1.5761910955027977e-15
+    },
+    "loss": 4.415547467147804
+  },
+  {
+    "platform": "real",
+    "held_out": "grasping/s01",
+    "n_train": 451,
+    "weights": {
+      "state": 0.48319567994404694,
+      "transition": 2.1098880974168493e-15,
+      "structure": 0.5168043200559557,
+      "unmatched": 0.0
+    },
+    "loss": 10.382017763664582
+  },
+  {
+    "platform": "real",
+    "held_out": "insertion/s01",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4750189956792457,
+      "transition": 0.0,
+      "structure": 0.5249810043207459,
+      "unmatched": 1.3742451505607274e-14
+    },
+    "loss": 10.437804660396322
+  },
+  {
+    "platform": "real",
+    "held_out": "insertion/s02",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4748107927396212,
+      "transition": 0.0,
+      "structure": 0.5251892072603696,
+      "unmatched": 1.519272405544306e-14
+    },
+    "loss": 10.456226271922697
+  },
+  {
+    "platform": "real",
+    "held_out": "insertion/s03",
+    "n_train": 449,
+    "weights": {
+      "state": 0.46840199611010025,
+      "transition": 1.7479310965950844e-15,
+      "structure": 0.5315980038899041,
+      "unmatched": 0.0
+    },
+    "loss": 9.936005085211935
+  },
+  {
+    "platform": "real",
+    "held_out": "open_drawer/s01",
+    "n_train": 449,
+    "weights": {
+      "state": 0.48363585460374703,
+      "transition": 0.0,
+      "structure": 0.5163641453962495,
+      "unmatched": 5.5290888295459895e-15
+    },
+    "loss": 10.500722153934824
+  },
+  {
+    "platform": "real",
+    "held_out": "open_drawer/s02",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4789423101344848,
+      "transition": 6.6988930816706004e-15,
+      "structure": 0.5210576898655258,
+      "unmatched": 0.0
+    },
+    "loss": 9.349607353225755
+  },
+  {
+    "platform": "real",
+    "held_out": "open_drawer/s03",
+    "n_train": 449,
+    "weights": {
+      "state": 0.45642032652033715,
+      "transition": 0.0,
+      "structure": 0.543579673479658,
+      "unmatched": 9.651953742397642e-15
+    },
+    "loss": 9.901294871013548
+  },
+  {
+    "platform": "real",
+    "held_out": "open_left_cabinet/s01",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4805216699607944,
+      "transition": 3.885617067196437e-15,
+      "structure": 0.5194783300392117,
+      "unmatched": 0.0
+    },
+    "loss": 10.53136591689386
+  },
+  {
+    "platform": "real",
+    "held_out": "open_left_cabinet/s02",
+    "n_train": 450,
+    "weights": {
+      "state": 0.4712162950882559,
+      "transition": 0.0,
+      "structure": 0.5287837049117444,
+      "unmatched": 4.908141049271091e-16
+    },
+    "loss": 10.32153037722222
+  },
+  {
+    "platform": "real",
+    "held_out": "open_left_cabinet/s03",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4799325631210664,
+      "transition": 0.0,
+      "structure": 0.5200674368789318,
+      "unmatched": 2.296860946944744e-15
+    },
+    "loss": 10.07006190600412
+  },
+  {
+    "platform": "real",
+    "held_out": "reaching/s01",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4752194601518482,
+      "transition": 4.627852586732672e-15,
+      "structure": 0.5247805398481585,
+      "unmatched": 0.0
+    },
+    "loss": 10.421829042900642
+  },
+  {
+    "platform": "real",
+    "held_out": "reaching/s02",
+    "n_train": 449,
+    "weights": {
+      "state": 0.47715001181557487,
+      "transition": 0.0,
+      "structure": 0.5228499881844134,
+      "unmatched": 1.7892089833080092e-14
+    },
+    "loss": 10.415266419780732
+  },
+  {
+    "platform": "real",
+    "held_out": "reaching/s03",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4747449160545142,
+      "transition": 0.0,
+      "structure": 0.5252550839454766,
+      "unmatched": 1.452751372739385e-14
+    },
+    "loss": 10.461476148946748
+  },
+  {
+    "platform": "real",
+    "held_out": "stacking/s01",
+    "n_train": 450,
+    "weights": {
+      "state": 0.5125631279589211,
+      "transition": 0.0,
+      "structure": 0.48743687204107455,
+      "unmatched": 5.554431621847031e-15
+    },
+    "loss": 10.098062048046978
+  },
+  {
+    "platform": "real",
+    "held_out": "stacking/s02",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4535853099275588,
+      "transition": 3.369442894402512e-15,
+      "structure": 0.5464146900724451,
+      "unmatched": 0.0
+    },
+    "loss": 10.211845064104333
+  },
+  {
+    "platform": "real",
+    "held_out": "stacking/s03",
+    "n_train": 449,
+    "weights": {
+      "state": 0.47399892368745267,
+      "transition": 0.0,
+      "structure": 0.5260010763125447,
+      "unmatched": 3.829381995685544e-15
+    },
+    "loss": 10.388219339876176
+  },
+  {
+    "platform": "real",
+    "held_out": "wiping/s01",
+    "n_train": 449,
+    "weights": {
+      "state": 0.4812466238981139,
+      "transition": 0.0,
+      "structure": 0.5187533761018804,
+      "unmatched": 9.146001708415426e-15
+    },
+    "loss": 10.541283551230382
+  },
+  {
+    "platform": "real",
+    "held_out": "wiping/s02",
+    "n_train": 450,
+    "weights": {
+      "state": 0.4779872316588416,
+      "transition": 7.40108224462847e-15,
+      "structure": 0.5220127683411712,
+      "unmatched": 0.0
+    },
+    "loss": 10.485183767117144
+  },
+  {
+    "platform": "real",
+    "held_out": "wiping/s03",
+    "n_train": 449,
+    "weights": {
+      "state": 0.48057135794895356,
+      "transition": 5.925787615547638e-15,
+      "structure": 0.5194286420510564,
+      "unmatched": 0.0
+    },
+    "loss": 10.527162469226523
+  }
+]

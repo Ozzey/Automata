@@ -1,0 +1,82 @@
+# gym-pybullet-drones, Crazyflie CF2X, landing (PPO high-level policy + DSL PID),
+# 30 Hz, tracked frame = base (pose only: pos_*, quat_*). No force, torque or
+# object signal is recorded, so only kinematic phases exist.
+#
+# Task: from a hover at the start point, glide down to the landing point
+# p_g = goal_* (metadata; goal_z = 0.055 m is the CF2X base height when it rests
+# on the ground) and touch down there.
+# Phases (physical meaning):
+#   hover          initial hover before the controller starts moving
+#   descend        controlled glide towards the landing point
+#   final_approach within 0.5 m of the landing point
+#   arrive         within the landing tolerance (0.15 m) of the landing point
+#   touchdown      base within 5 cm of its resting height (on the ground)
+#   tumble / fall  loss of attitude control / uncontrolled drop
+# No template: every listed event starts a phase in time order. The goal
+# phases use nested radii of the same distance signal, so their first
+# crossings are ordered by construction.
+initial_label: hover
+goal: {source: metadata}
+phase_events:
+  motion_start: descend
+  near_goal: final_approach
+  at_goal: arrive
+  ground: touchdown
+  attitude_lost: tumble
+  free_fall: fall
+events:
+  # Hover drift of the CF2X in all three references stays below 0.02 m/s;
+  # 0.05 m/s for 0.2 s (6 samples) marks the start of the commanded glide.
+  motion: {speed_on: 0.05, min_duration: 0.2}
+  predicates:
+    near_goal:
+      signal: goal_distance
+      op: '<='
+      value: 0.5            # m, ~5 CF2X frame sizes: the final approach region of the landing point
+      min_duration: 0.1     # s, 3 samples at 30 Hz
+      mode: first
+    at_goal:
+      signal: goal_distance
+      op: '<='
+      value: 0.15           # m, landing tolerance: 1.5 CF2X frame sizes (0.092 m motor-to-motor);
+                            # the references rest up to 0.10 m from goal_*, so the tolerance exceeds 0.10 m
+      min_duration: 0.1
+      mode: first
+    ground:
+      signal: z
+      op: '<='
+      value: 0.10           # m, base within 5 cm of its resting height on the ground (goal_z = 0.055 m)
+      min_duration: 0.1
+      mode: first
+    attitude_lost:
+      signal: tilt
+      op: '>='
+      value: 1.047          # rad (60 deg): the vertical thrust share cos(tilt) halves; CF2X
+                            # thrust-to-weight ~2.25, so it cannot hold altitude beyond this.
+                            # The references never exceed 18 deg.
+      min_duration: 0.1
+      mode: first
+    free_fall:
+      signal: z_speed
+      op: '<='
+      value: -1.0           # m/s; the references descend at <= 0.6 m/s; 1 m/s downward is reached
+                            # after ~0.1 s of free fall and is not a commanded descent rate
+      min_duration: 0.1
+      mode: first
+timing:
+  rho: {default: 0.20}      # 20 % of the reference phase duration
+  delta_min: {default: 0.10}  # s, 3 samples at 30 Hz
+  relevance:
+    default: 1.0
+    hover: 0.0              # controller start-up delay, not a task requirement
+    touchdown: 0.0          # lasts until the episode is truncated
+feature_scales:
+  mean_ee_speed: 0.20       # m/s, ~1/3 of the reference glide speed (0.6-1.0 m/s)
+  ee_displacement: 0.15     # m, landing tolerance
+  exit_x: 0.15              # m, landing tolerance
+  exit_y: 0.15
+  exit_z: 0.15
+  max_tilt: 0.35            # rad (20 deg), above the largest tilt of the references (18 deg)
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.20, z_displacement: 0.15, goal_distance: 0.15}   # m/s, m, m as above

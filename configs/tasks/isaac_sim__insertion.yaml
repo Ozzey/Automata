@@ -1,0 +1,51 @@
+# Isaac Sim Franka Panda peg insertion (Lula IK + joint PD, 120 Hz, EE frame,
+# world coords, external EE wrench): approach -> insert -> seated.
+#
+# The references move above the socket, come to rest at the pre-insertion
+# pose (EE z ~0.228 m), push the peg down at a constant ~14 mm/s through a
+# 4.4-4.8 cm stroke and stop when it bottoms out, where the external force
+# jumps from exactly 0 (free motion in simulation) to 17-22 N.
+# The seated pose is the scenario reference's final EE pose (goal.source:
+# reference_final). 'insert' starts when the EE is inside the insertion
+# stroke, 'seated' when the peg bottoms out (contact force).
+initial_label: approach
+goal: {source: reference_final}
+template: [in_stroke, contact_onset]
+phase_events:
+  in_stroke: insert
+  contact_onset: seated
+events:
+  motion: {speed_on: 0.01, min_duration: 0.1}   # m/s, s (package default); the tare window ends at the first motion
+  contact:
+    force_on: 5.0           # N, a quarter of the 17-22 N seating force of the references; free motion reads 0 N
+    hysteresis_ratio: 0.6   # package default
+    min_duration: 0.1       # s, 12 samples at 120 Hz
+    fill_gap_duration: 0.1  # s
+    max_height: null
+  predicates:
+    # Inside the insertion stroke: within 3.5 cm of the seated pose, i.e. the
+    # peg has moved at least ~1 cm below the pre-insertion pose, which lies
+    # 4.4-4.8 cm above the seated pose in the references.
+    in_stroke: {signal: goal_distance, op: '<=', value: 0.035, min_duration: 0.1, mode: every}
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.10}   # s, 12 samples at 120 Hz
+  # The insertion is a constant-speed stroke whose duration is part of the task.
+  # The approach (free-space motion) and the time spent seated (until the log
+  # ends) are not.
+  relevance: {default: 1.0, approach: 0.0, seated: 0.0}
+feature_scales:
+  mean_ee_speed: 0.01     # m/s, ~70% of the 14 mm/s insertion speed of the references
+  ee_displacement: 0.01   # m, 1 cm of the 4.4-4.8 cm stroke
+  exit_x: 0.02            # m, 2 cm: a phase ending that far from the reference's end pose is no longer over the same socket opening
+  exit_y: 0.02
+  exit_z: 0.01            # m, 1 cm of insertion depth
+  mean_force: 5.0         # N, a quarter of the seating force
+  max_force: 10.0         # N, half of the seating force
+  mean_torque: 0.5        # N m, a quarter of the ~1.7-2.0 N m seating moment
+  max_tilt: 0.1745        # rad, 10 deg of peg tilt
+guard_signature:
+  # Evidence at each transition: contact force and moment, EE planar speed,
+  # height change and distance to the seated pose.
+  relevant: [force_norm, moment_norm, xy_speed, z_displacement, goal_distance]
+  scales: {force_norm: 5.0, moment_norm: 0.5, xy_speed: 0.01, z_displacement: 0.01, goal_distance: 0.01}

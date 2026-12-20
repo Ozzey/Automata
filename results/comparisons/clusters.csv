@@ -1,0 +1,46 @@
+task,family,cluster
+real/reaching,arm manipulation,1
+isaac_sim/reaching,arm manipulation,1
+isaac_lab/reaching,arm manipulation,1
+mujoco/reaching,arm manipulation,1
+real/insertion,arm manipulation,2
+isaac_sim/insertion,arm manipulation,2
+isaac_sim/open_drawer,arm manipulation,2
+isaac_sim/stacking,arm manipulation,2
+isaac_lab/open_drawer,arm manipulation,2
+mujoco/insertion,arm manipulation,2
+mujoco/stacking,arm manipulation,2
+real/g1_trash_pick,humanoid manipulation,2
+isaac_sim/box_transfer,humanoid manipulation,2
+mujoco/box_transfer,humanoid manipulation,2
+isaac_sim/husky_pick_place,mobile manipulation,2
+isaac_lab/husky_pick_place,mobile manipulation,2
+isaac_lab/husky_franka_mars,mobile manipulation,2
+isaac_sim/stair_climb,legged locomotion,3
+isaac_lab/stair_climb,legged locomotion,3
+mujoco/stair_climb,legged locomotion,3
+isaac_sim/go2_stair_climb,legged locomotion,3
+isaac_lab/go2_stiar_climbing,legged locomotion,3
+isaac_lab/department_stair_climbing,legged locomotion,3
+mujoco/go2_stair_climb,legged locomotion,3
+gym_pybullet_drones/drone_pid,aerial,4
+gym_pybullet_drones/drone_rl,aerial,4
+gym_pybullet_drones/drone_landing_ppo,aerial,4
+gym_pybullet_drones/drone_landing_td3,aerial,4
+isaac_lab/drone_landing_ppo,aerial,4
+isaac_lab/drone_landing_td3,aerial,4
+isaac_lab/g1_terrain_locomotion,legged locomotion,4
+isaac_sim/amr_navigation,navigation,4
+isaac_sim/rov_navigation,navigation,4
+isaac_lab/rov_navigation_td3,navigation,4
+real/open_drawer,arm manipulation,5
+real/open_left_cabinet,arm manipulation,5
+real/wiping,arm manipulation,5
+real/grasping,arm manipulation,5
+isaac_sim/drone_reaching,aerial,6
+isaac_lab/drone_reaching,aerial,6
+isaac_lab/drone_disturbance,aerial,6
+pyflyt/pyflyt_quadx_rl,aerial,6
+pyflyt/pyflyt_fixedwing_rl,aerial,6
+unity/drone_racing,aerial,6
+real/stacking,arm manipulation,6

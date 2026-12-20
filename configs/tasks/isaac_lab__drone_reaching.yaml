@@ -1,0 +1,61 @@
+# Isaac Lab quadrotor point reaching (RL policy), tracked frame = base, 120 Hz,
+# pose only (no force, torque or object signal; those features are masked).
+# The drone spawns hovering at z = 0.5 m, waits about 1 s, then flies one
+# smooth diagonal climb to a fixed goal and holds there until the episode ends.
+# Phases (time order, no template: every listed event starts a phase):
+#   idle -> depart -> transit -> hover_at_goal
+#   upset    : the body tilts beyond 60 deg
+#   grounded : the base comes down to the floor
+# The scenario's goal is not in the index for this task, so p_g is the final
+# position of the scenario reference (goal.source: reference_final).
+initial_label: idle
+goal:
+  source: reference_final
+phase_events:
+  motion_start: depart
+  midway: transit
+  arrive: hover_at_goal
+  upset: upset
+  grounded: grounded
+events:
+  # While hovering at the spawn point the references move at a few cm/s; their
+  # cruise speed is 0.6-0.9 m/s. 0.1 m/s sustained for 0.2 s (24 samples) is
+  # deliberate flight, not hover jitter.
+  motion: {speed_on: 0.10, min_duration: 0.20}
+  predicates:
+    # Half of the initial straight-line distance to the goal covered
+    # (dimensionless; 0.5 = the geometric midpoint of the task). 0.10 s
+    # (12 samples at 120 Hz) is a debounce against a single-sample crossing
+    # of the threshold; it is far shorter than any flight phase (~1 s).
+    midway: {signal: goal_progress, op: '>=', value: 0.5, min_duration: 0.10, mode: first}
+    # Goal tolerance 0.15 m: about one and a half airframe diameters of the
+    # Isaac Lab Crazyflie-class quadrotor (~0.1 m), and wider than the
+    # references' overshoot after they first reach the goal (at most 0.12 m).
+    # Held for 0.5 s.
+    arrive: {signal: goal_distance, op: '<=', value: 0.15, min_duration: 0.50, mode: first}
+    # 60 deg tilt: a quadrotor then keeps at most cos(60) = 50 % of its thrust
+    # vertical and cannot hold altitude; the references never exceed 5 deg.
+    # 0.05 s (6 samples at 120 Hz) rejects a single-sample attitude glitch.
+    upset: {signal: tilt, op: '>=', value: 1.0472, min_duration: 0.05, mode: first}
+    # The floor is z = 0 and the task is flown at and above the 0.5 m spawn
+    # height; z <= 0.1 m (about one airframe diameter) is the drone on the
+    # floor. 0.03 s (4 samples) rejects single-sample glitches.
+    grounded: {signal: z, op: '<=', value: 0.10, min_duration: 0.03, mode: first}
+timing:
+  # rho 0.20 = the package default (tasks.default.timing.rho): each duration
+  # band is +-20 % of the phase duration (or delta_min, whichever is larger).
+  rho: {default: 0.20}
+  delta_min: {default: 0.25}      # s, 30 samples at 120 Hz
+  # idle: spawn wait set by the environment; hover_at_goal: ends at the episode
+  # horizon. Neither duration is a task requirement. The flight phases are.
+  relevance: {default: 1.0, idle: 0.0, hover_at_goal: 0.0}
+feature_scales:
+  mean_ee_speed: 0.25   # m/s, about a third of the reference cruise speed
+  ee_displacement: 0.15 # m, goal tolerance
+  exit_x: 0.15          # m, goal tolerance
+  exit_y: 0.15
+  exit_z: 0.15
+  max_tilt: 0.2618      # rad (15 deg), three times the references' largest tilt
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.25, z_displacement: 0.15, goal_distance: 0.15}

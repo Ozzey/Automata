@@ -1,0 +1,70 @@
+# Isaac Sim differential-drive AMR, drive the base to a fixed goal on the floor
+# (pose-feedback controller): idle -> transit -> midcourse -> approach -> arrive -> hold.
+# Tracked frame: the base (frame = base), 120 Hz; signals: base pose and the two
+# wheel joints. No contact wrench is recorded, so F, M and object features are
+# masked. The goal p_g is the scenario's goal_x/y/z from the run metadata. Phases
+# are goal milestones; the ordered template ends at the first missing milestone.
+# Geometry for the constants (run metadata and scenario references): cruise speed
+# ~0.46 m/s (95th percentile of base speed); the references leave cruise speed
+# 0.46-0.47 m from the goal (controller slowdown zone) and end 0.011-0.024 m from
+# the goal at rest; wheel radius ~0.14 m (Carter-class base); start-goal 2.8-3.2 m.
+initial_label: idle
+goal:
+  source: metadata            # goal_x/y/z of the scenario (run metadata)
+template: [motion_start, midcourse, approach_zone, goal_reached, stopped]
+phase_events:
+  motion_start: transit       # base starts to translate
+  midcourse: midcourse        # half of the straight-line start-goal distance covered
+  approach_zone: approach     # inside the slowdown zone around the goal
+  goal_reached: arrive        # inside the goal tolerance
+  stopped: hold               # at rest after arriving (task end state)
+events:
+  # Translation onset: 0.05 m/s is ~10 % of the 0.46 m/s cruise speed and well
+  # above the rest noise of the base estimate (< 0.012 m/s at the start of every
+  # reference); 0.5 s rejects the short wobble of an in-place turn.
+  motion: {speed_on: 0.05, min_duration: 0.5}
+  predicates:
+    midcourse:
+      signal: goal_progress   # 1 - d_goal / d_goal(start), dimensionless
+      op: '>='
+      value: 0.5              # half of the straight-line distance to the goal
+      min_duration: 0.25      # s, 30 samples at 120 Hz
+      mode: every
+    approach_zone:
+      signal: goal_distance
+      op: '<='
+      value: 0.5              # m; references leave cruise speed 0.46-0.47 m from the goal
+      min_duration: 0.25
+      mode: every
+    goal_reached:
+      signal: goal_distance
+      op: '<='
+      value: 0.10             # m; goal tolerance, < 1 wheel radius (0.14 m); references settle within 0.024 m
+      min_duration: 0.25
+      mode: every
+    stopped:
+      signal: ee_speed        # base speed here (frame = base)
+      op: '<='
+      value: 0.02             # m/s; rest: < 5 % of cruise, above the rest noise (0.012 m/s)
+      min_duration: 0.5       # s, sustained rest
+      mode: every
+timing:
+  rho: {default: 0.20}        # +-20 % of the reference phase duration
+  delta_min: {default: 0.25}  # s; event resolution (min_duration of the milestones)
+  # Start latency before the first translation and the logged time after the
+  # base is at rest are not requirements; travel and settling times are.
+  relevance: {default: 1.0, idle: 0.0, transit: 1.0, midcourse: 1.0, approach: 1.0, arrive: 1.0, hold: 0.0}
+feature_scales:
+  mean_ee_speed: 0.10         # m/s; ~20 % of the cruise speed
+  ee_displacement: 0.10       # m; goal tolerance
+  exit_x: 0.10                # m; goal tolerance: phase end poses that differ by more are different places
+  exit_y: 0.10
+  exit_z: 0.10
+  max_tilt: 0.1745            # rad (10 deg); planar floor, a tip-over would exceed it
+feature_weights:
+  exit_z: 0.0                 # planar floor: height is not a task requirement
+guard_signature:
+  # psi(e) at each milestone: speed when the milestone is crossed and the
+  # distance to the goal there. Height is constant on the floor (z_displacement 0).
+  relevant: [xy_speed, goal_distance]
+  scales: {xy_speed: 0.10, goal_distance: 0.10}   # m/s (~20 % of cruise), m (goal tolerance)

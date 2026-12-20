@@ -1,0 +1,64 @@
+# Isaac Sim BlueROV2 Heavy, cascaded-PID navigation of the vehicle to a 3-D
+# waypoint underwater: transit -> midcourse -> approach -> arrive -> hold.
+# Tracked frame: the vehicle base (frame = base), 120 Hz, base pose only; F, M
+# and object features are masked. The index has no goal for this task, so p_g is
+# the final position of the scenario reference (goal.source: reference_final).
+# Phases are goal milestones; the ordered template ends at the first missing one.
+# Geometry for the constants (scenario references and the vehicle): BlueROV2
+# Heavy hull ~0.46 m long, ~0.34 m wide -> half-length ~0.23 m; cruise speed
+# ~0.465 m/s; the vehicle leaves its start at once (> 0.2 m/s within 0.3 s), so
+# there is no idle phase; slowdown starts 0.53-0.55 m from the goal; start-goal 6.1-6.8 m.
+initial_label: transit
+goal:
+  source: reference_final     # final position of the scenario reference
+template: [midcourse, approach_zone, goal_reached, stopped]
+phase_events:
+  midcourse: midcourse        # half of the straight-line start-goal distance covered
+  approach_zone: approach     # inside the slowdown zone around the goal
+  goal_reached: arrive        # inside the goal tolerance
+  stopped: hold               # station keeping at the goal (task end state)
+events:
+  # Used only for the (unused) tare window; no force signal is recorded.
+  motion: {speed_on: 0.05, min_duration: 0.5}   # m/s (~10 % of cruise), s
+  predicates:
+    midcourse:
+      signal: goal_progress   # 1 - d_goal / d_goal(start), dimensionless
+      op: '>='
+      value: 0.5              # half of the straight-line distance to the goal
+      min_duration: 0.25      # s, 30 samples at 120 Hz
+      mode: every
+    approach_zone:
+      signal: goal_distance
+      op: '<='
+      value: 0.5              # m; references leave cruise speed 0.53-0.55 m from the goal
+      min_duration: 0.25
+      mode: every
+    goal_reached:
+      signal: goal_distance
+      op: '<='
+      value: 0.20             # m; goal tolerance: within the vehicle half-length (~0.23 m)
+      min_duration: 0.25
+      mode: every
+    stopped:
+      signal: ee_speed        # base speed here (frame = base)
+      op: '<='
+      value: 0.02             # m/s; station keeping: < 5 % of the cruise speed
+      min_duration: 0.5       # s, sustained
+      mode: every
+timing:
+  rho: {default: 0.20}        # +-20 % of the reference phase duration
+  delta_min: {default: 0.25}  # s; event resolution (min_duration of the milestones)
+  # The logged time after the vehicle is at rest is not a requirement.
+  relevance: {default: 1.0, transit: 1.0, midcourse: 1.0, approach: 1.0, arrive: 1.0, hold: 0.0}
+feature_scales:
+  mean_ee_speed: 0.10         # m/s; ~20 % of the cruise speed
+  ee_displacement: 0.20       # m; goal tolerance
+  exit_x: 0.20                # m; goal tolerance
+  exit_y: 0.20
+  exit_z: 0.20
+  max_tilt: 0.1745            # rad (10 deg); the references tilt at most ~4 deg in transit
+guard_signature:
+  # psi(e) at each milestone: horizontal speed, depth change from the start and
+  # distance to the goal when the milestone is crossed.
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.10, z_displacement: 0.20, goal_distance: 0.20}   # m/s, m (goal tolerance), m

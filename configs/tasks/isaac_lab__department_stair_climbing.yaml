@@ -1,0 +1,75 @@
+# Isaac Lab Unitree Go2 stair climb (department_stair_climbing; PPO locomotion policy, 120 Hz).
+# Tracked frame = trunk (base) in the world frame, with orientation (tilt).
+# No contact wrench, torque or object signal is recorded (masked).
+# The references climb ~1.25 m forward while the trunk rises 0.31-0.41 m (the
+# step heights differ between scenarios); within every gait cycle the trunk
+# bobs by +-0.03 m and pitches up to 0.47-0.50 rad, so progress is measured
+# along the way to the top landing: goal_progress = 1 - |p - p_top| / |p_0 - p_top|,
+# with p_top the scenario reference's final trunk position. The flight is split into thirds.
+# Phases: lower_third -> middle_third -> upper_third -> top, plus a fall phase
+# whenever the trunk tips over. No template: every event starts a phase in time order.
+# Gait (measured on the references): the trunk bobs with a period of 0.43-0.50 s
+# (FFT of the high-passed pos_z and spacing of bob peaks); the lateral sway
+# cannot be resolved in the 2.4-2.9 s of motion, so the gait cycle is about
+# 0.45-0.75 s. The 0.25 s used for min_duration and delta_min is about half a
+# bob period and at most half a gait cycle: it rejects sub-cycle transients
+# (foot impacts, a single bob peak) while confirming a threshold within one
+# gait cycle of crossing it.
+initial_label: lower_third
+goal:
+  source: reference_final     # top landing = the reference's final trunk position
+phase_events:
+  middle_third: middle_third
+  upper_third: upper_third
+  top: top
+  fall: fall
+template: []
+events:
+  predicates:
+    middle_third:             # one third of the way from the start to the top landing
+      signal: goal_progress
+      op: '>='
+      value: 0.333
+      min_duration: 0.25      # s, ~half the measured 0.43-0.50 s trunk-bob period (see header)
+      mode: first
+    upper_third:              # two thirds of the way
+      signal: goal_progress
+      op: '>='
+      value: 0.667
+      min_duration: 0.25
+      mode: first
+    top:                      # trunk within 0.10 m of the reference's final pose (top landing);
+      signal: goal_distance   # 0.10 m is a fraction of a tread and of the Go2 trunk length (~0.4 m)
+      op: '<='
+      value: 0.10
+      min_duration: 0.25
+      mode: first
+    fall:                     # trunk tipped > 1.0 rad (57 deg), 2x the reference's peak pitch on the
+      signal: tilt            # stairs (0.38-0.50 rad): the robot is on its side or flipping
+      op: '>='
+      value: 1.0
+      min_duration: 0.05
+      mode: first
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.25}  # s, ~half the measured 0.43-0.50 s trunk-bob period (see header)
+  # Each part of the flight is a timed task phase; the time spent standing on
+  # top only depends on when the log stops.
+  relevance: {default: 1.0, top: 0.0, fall: 0.0}
+feature_scales:
+  mean_ee_speed: 0.30         # m/s, the reference's mean trunk speed (0.29-0.35 m/s)
+  ee_displacement: 0.15       # m, about half a tread
+  exit_x: 0.15                # m
+  exit_y: 0.15                # m
+  exit_z: 0.05                # m, the trunk bob (+-0.03 m) within one gait cycle
+  max_tilt: 1.0               # rad, the fall threshold
+feature_weights:
+  mean_ee_speed: 1.0
+  ee_displacement: 1.0
+  exit_x: 1.0
+  exit_y: 1.0
+  exit_z: 1.0
+  max_tilt: 1.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.30, z_displacement: 0.05, goal_distance: 0.15}   # mean speed, trunk bob, exit tolerance

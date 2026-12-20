@@ -1,0 +1,73 @@
+# Isaac Lab Unitree G1 rough-terrain locomotion to a goal (RL policy, 200 Hz).
+# Tracked frame = pelvis (base) in the world frame, with orientation (tilt).
+# No contact wrench, torque or object signal is recorded (masked).
+# The goal p_g is the scenario's commanded target from the index (goal_x/y/z:
+# 2.4-3.0 m ahead, up to 0.30 m to the side, z = 0.79 m = the standing pelvis
+# height). goal_progress = 1 - |p - p_g| / |p_0 - p_g|. The references walk
+# 2.4-3.0 m at ~0.2 m/s, pelvis between 0.76 and 0.81 m, torso tilt <= 0.10 rad,
+# then stand at the goal until the log stops.
+# Phases: first_third -> middle_third -> last_third -> arrive, plus a fall phase
+# whenever the torso tips over. No template: every event starts a phase in time order.
+# Gait (measured on the references): the pelvis bobs vertically with a period
+# of 0.40 s (one step; FFT of the high-passed pos_z) and sways laterally with a
+# period of 0.80-1.1 s (one stride = gait cycle). At 0.20 m/s one step covers
+# about 0.08 m and one stride about 0.16 m, so 0.20 m below is about one stride
+# and 0.25 s about 0.6 of a step (about a third of a stride).
+initial_label: first_third
+goal:
+  source: metadata
+phase_events:
+  middle_third: middle_third
+  last_third: last_third
+  arrive: arrive
+  fall: fall
+template: []
+events:
+  predicates:
+    middle_third:             # one third of the way to the goal covered
+      signal: goal_progress
+      op: '>='
+      value: 0.333
+      min_duration: 0.25      # s, ~0.6 of the measured 0.40 s step (stride 0.80 s): rejects sub-step transients
+      mode: first
+    last_third:               # two thirds of the way covered
+      signal: goal_progress
+      op: '>='
+      value: 0.667
+      min_duration: 0.25
+      mode: first
+    arrive:                   # pelvis within 0.10 m of the goal: half a G1 foot length,
+      signal: goal_distance   # about one step (~0.08 m), under one stride (~0.16 m)
+      op: '<='
+      value: 0.10
+      min_duration: 0.25
+      mode: first
+    fall:                     # torso tipped > 0.35 rad (20 deg), ~3x the reference's peak gait tilt
+      signal: tilt
+      op: '>='
+      value: 0.35
+      min_duration: 0.05
+      mode: first
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.25}  # s, ~0.6 of the measured 0.40 s step: a boundary is located within one step
+  # Each part of the way is a timed task phase; the time spent standing at the
+  # goal only depends on when the log stops.
+  relevance: {default: 1.0, arrive: 0.0, fall: 0.0}
+feature_scales:
+  mean_ee_speed: 0.20         # m/s, the references' walking speed (2.4-3.0 m in 12-13 s)
+  ee_displacement: 0.20       # m, about one stride (0.80 s at ~0.2 m/s = ~0.16 m)
+  exit_x: 0.20                # m, about one stride
+  exit_y: 0.20                # m, about one stride
+  exit_z: 0.05                # m, the references' pelvis height range (0.76-0.81 m)
+  max_tilt: 0.35              # rad, the fall threshold
+feature_weights:
+  mean_ee_speed: 1.0
+  ee_displacement: 1.0
+  exit_x: 1.0
+  exit_y: 1.0
+  exit_z: 1.0
+  max_tilt: 1.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.20, z_displacement: 0.05, goal_distance: 0.20}   # walking speed, pelvis range, about one stride

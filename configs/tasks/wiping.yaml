@@ -1,0 +1,3 @@
+# Surface wiping: approach -> contact -> sustained_sliding -> release.
+phase_events:
+  sliding_onset: sustained_sliding

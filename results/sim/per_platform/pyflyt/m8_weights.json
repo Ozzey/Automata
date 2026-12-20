@@ -1,0 +1,74 @@
+[
+  {
+    "platform": "pyflyt",
+    "held_out": "pyflyt_fixedwing_rl/s01",
+    "n_train": 100,
+    "weights": {
+      "state": 0.0,
+      "transition": 0.894691804988018,
+      "structure": 0.10530819501198199,
+      "unmatched": 2.10758737935815e-17
+    },
+    "loss": 0.09878360818770017
+  },
+  {
+    "platform": "pyflyt",
+    "held_out": "pyflyt_fixedwing_rl/s02",
+    "n_train": 100,
+    "weights": {
+      "state": 0.0,
+      "transition": 0.9042034996210401,
+      "structure": 0.09579650037896006,
+      "unmatched": 4.7874302178813055e-18
+    },
+    "loss": 0.0998133592340579
+  },
+  {
+    "platform": "pyflyt",
+    "held_out": "pyflyt_fixedwing_rl/s03",
+    "n_train": 100,
+    "weights": {
+      "state": 0.0,
+      "transition": 0.9050697629227709,
+      "structure": 0.09493023707722928,
+      "unmatched": 9.214024400232279e-18
+    },
+    "loss": 0.0989123205784919
+  },
+  {
+    "platform": "pyflyt",
+    "held_out": "pyflyt_quadx_rl/s01",
+    "n_train": 100,
+    "weights": {
+      "state": 5.4238429146929894e-18,
+      "transition": 0.9265572085570587,
+      "structure": 0.0734427914429413,
+      "unmatched": 0.0
+    },
+    "loss": 0.07599060623434478
+  },
+  {
+    "platform": "pyflyt",
+    "held_out": "pyflyt_quadx_rl/s02",
+    "n_train": 100,
+    "weights": {
+      "state": 1.1880027155736577e-17,
+      "transition": 0.9266002543438425,
+      "structure": 0.07339974565615746,
+      "unmatched": 0.0
+    },
+    "loss": 0.07560205131336886
+  },
+  {
+    "platform": "pyflyt",
+    "held_out": "pyflyt_quadx_rl/s03",
+    "n_train": 100,
+    "weights": {
+      "state": 9.900327507986412e-18,
+      "transition": 0.9389255806923337,
+      "structure": 0.06107441930766644,
+      "unmatched": 0.0
+    },
+    "loss": 0.055980866514844026
+  }
+]

@@ -1,0 +1,68 @@
+# Isaac Sim Unitree Go2 stair climb (analytic leg IK + joint PD, 120 Hz).
+# Tracked frame = trunk (base) in the world frame, with orientation (tilt).
+# No contact wrench, torque or object signal is recorded (masked).
+# Phases: walk (stand up and walk to the first stair) -> stair_1 -> stair_2
+# -> top, and a fall phase whenever the trunk tips over (no template: phases
+# are placed in time order).
+# Geometry from the scenario references: the trunk first stands up 0.025 m
+# above its logged start height, then climbs three stairs, ending 0.145-0.175 m
+# above the start, i.e. a step height h of about 0.05 m. Each stair level is
+# held for 5-8 s (quasi-static gait). The reference trunk tilt stays < 0.045 rad.
+initial_label: walk
+goal:
+  source: reference_final     # top landing = the reference's final trunk position
+phase_events:
+  stair_1: stair_1
+  stair_2: stair_2
+  top: top
+  fall: fall
+template: []
+events:
+  predicates:
+    stair_1:                  # standing height (0.025 m) + h/2 (0.025 m) above the start
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.05
+      min_duration: 0.5       # s, the trunk holds the step (a stance, not a bounce)
+      mode: first
+    stair_2:                  # standing height + 1.5 h = 0.10 m: on the second stair
+      signal: z_delta_from_start
+      op: '>='
+      value: 0.10
+      min_duration: 0.5
+      mode: first
+    top:                      # trunk within 0.10 m of the reference's final pose (top landing);
+      signal: goal_distance   # 0.10 m is well under a tread (~0.4 m)
+      op: '<='
+      value: 0.10
+      min_duration: 0.5
+      mode: first
+    fall:                     # trunk tipped > 0.35 rad (20 deg), ~8x the reference's peak tilt
+      signal: tilt
+      op: '>='
+      value: 0.35
+      min_duration: 0.05
+      mode: first
+timing:
+  rho: {default: 0.20}
+  delta_min: {default: 0.5}   # s, about one quasi-static Go2 leg swing in the reference
+  # Walking to the stairs and each stair are timed task phases; the time spent
+  # standing on top only depends on when the log stops.
+  relevance: {default: 1.0, top: 0.0, fall: 0.0}
+feature_scales:
+  mean_ee_speed: 0.05         # m/s, the reference's mean trunk speed (0.047-0.049 m/s)
+  ee_displacement: 0.15       # m, about a third of a tread
+  exit_x: 0.15                # m
+  exit_y: 0.15                # m
+  exit_z: 0.05                # m, one step height h
+  max_tilt: 0.35              # rad, the fall threshold
+feature_weights:
+  mean_ee_speed: 1.0
+  ee_displacement: 1.0
+  exit_x: 1.0
+  exit_y: 1.0
+  exit_z: 1.0
+  max_tilt: 1.0
+guard_signature:
+  relevant: [xy_speed, z_displacement, goal_distance]
+  scales: {xy_speed: 0.05, z_displacement: 0.05, goal_distance: 0.15}   # mean speed, h, exit tolerance

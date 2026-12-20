@@ -1,0 +1,218 @@
+[
+  {
+    "platform": "mujoco",
+    "held_out": "box_transfer/s01",
+    "n_train": 326,
+    "weights": {
+      "state": 0.830761939434596,
+      "transition": 0.1692380605654063,
+      "structure": 1.1026777144625554e-15,
+      "unmatched": 0.0
+    },
+    "loss": 8.22530218418984
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "box_transfer/s02",
+    "n_train": 326,
+    "weights": {
+      "state": 0.8301892580991576,
+      "transition": 0.16981074190084078,
+      "structure": 1.8118084152599848e-14,
+      "unmatched": 0.0
+    },
+    "loss": 8.1578710605794
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "box_transfer/s03",
+    "n_train": 326,
+    "weights": {
+      "state": 0.8317211078603889,
+      "transition": 0.16827889213961028,
+      "structure": 0.0,
+      "unmatched": 2.6274555356603794e-15
+    },
+    "loss": 8.228201462788656
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "go2_stair_climb/s01",
+    "n_train": 325,
+    "weights": {
+      "state": 0.8478071274262994,
+      "transition": 0.1521928725736976,
+      "structure": 1.0500416383192244e-14,
+      "unmatched": 0.0
+    },
+    "loss": 8.216537207940029
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "go2_stair_climb/s02",
+    "n_train": 324,
+    "weights": {
+      "state": 0.870605954666715,
+      "transition": 0.12939404533328464,
+      "structure": 3.429575664787592e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.933374376269155
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "go2_stair_climb/s03",
+    "n_train": 324,
+    "weights": {
+      "state": 0.8634411485339826,
+      "transition": 0.13655885146601832,
+      "structure": 0.0,
+      "unmatched": 1.1574129241825881e-15
+    },
+    "loss": 7.9806786636782405
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "insertion/s01",
+    "n_train": 323,
+    "weights": {
+      "state": 0.8553338295879058,
+      "transition": 0.144666170412094,
+      "structure": 6.686864863240927e-15,
+      "unmatched": 0.0
+    },
+    "loss": 8.210128060132334
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "insertion/s02",
+    "n_train": 323,
+    "weights": {
+      "state": 0.8582359811447291,
+      "transition": 0.14176401885527226,
+      "structure": 0.0,
+      "unmatched": 0.0
+    },
+    "loss": 8.190854709337561
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "insertion/s03",
+    "n_train": 323,
+    "weights": {
+      "state": 0.8674936147631547,
+      "transition": 0.13250638523683758,
+      "structure": 0.0,
+      "unmatched": 1.900224841200175e-14
+    },
+    "loss": 8.054335634921037
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "reaching/s01",
+    "n_train": 324,
+    "weights": {
+      "state": 0.8539931933527769,
+      "transition": 0.1460068066472235,
+      "structure": 0.0,
+      "unmatched": 9.234204113167666e-15
+    },
+    "loss": 8.121155432609568
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "reaching/s02",
+    "n_train": 324,
+    "weights": {
+      "state": 0.8267683181557139,
+      "transition": 0.1732316818442855,
+      "structure": 4.822836055624123e-15,
+      "unmatched": 0.0
+    },
+    "loss": 7.914176017948432
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "reaching/s03",
+    "n_train": 324,
+    "weights": {
+      "state": 0.8536908808832886,
+      "transition": 0.14630911911671557,
+      "structure": 0.0,
+      "unmatched": 0.0
+    },
+    "loss": 8.166527414428872
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "stacking/s01",
+    "n_train": 323,
+    "weights": {
+      "state": 0.8570113854571342,
+      "transition": 0.14298861454286652,
+      "structure": 1.3028275034465571e-15,
+      "unmatched": 0.0
+    },
+    "loss": 8.058389223568106
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "stacking/s02",
+    "n_train": 323,
+    "weights": {
+      "state": 0.8608914327382131,
+      "transition": 0.13910856726178647,
+      "structure": 0.0,
+      "unmatched": 2.7366347035706617e-15
+    },
+    "loss": 8.030638221601494
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "stacking/s03",
+    "n_train": 323,
+    "weights": {
+      "state": 0.8574893739086007,
+      "transition": 0.14251062609140083,
+      "structure": 0.0,
+      "unmatched": 4.8825689585169085e-15
+    },
+    "loss": 8.06492505482044
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "stair_climb/s01",
+    "n_train": 324,
+    "weights": {
+      "state": 0.8447654587876595,
+      "transition": 0.15523454121233823,
+      "structure": 5.444133987323448e-15,
+      "unmatched": 0.0
+    },
+    "loss": 8.099581468106225
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "stair_climb/s02",
+    "n_train": 323,
+    "weights": {
+      "state": 0.8438993945371529,
+      "transition": 0.15610060546284474,
+      "structure": 1.255935079966855e-15,
+      "unmatched": 1.2276692070977175e-15
+    },
+    "loss": 8.051084565115424
+  },
+  {
+    "platform": "mujoco",
+    "held_out": "stair_climb/s03",
+    "n_train": 323,
+    "weights": {
+      "state": 0.8441666115061206,
+      "transition": 0.15583338849387876,
+      "structure": 0.0,
+      "unmatched": 4.824103356365628e-15
+    },
+    "loss": 8.080797418923769
+  }
+]
